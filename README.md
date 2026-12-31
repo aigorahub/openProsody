@@ -120,8 +120,10 @@ Alongside Gemini and ElevenLabs, openProsody works with local WAV folders
 (`provider: local`, skipping remote scoring unless you pass
 `--score-local`) and operator-registered OpenAI-compatible servers or
 Python/command plugins configured via `OPENPROSODY_PROFILES`. Recipes can
-select registered profile or plugin IDs only, and any change to resolved
-inputs or adapter identity invalidates older plans and cache keys.
+select registered profile or plugin IDs only. Any change to resolved run
+settings or adapter identity changes the plan hash (requiring a fresh
+preview), and changes to an adapter or request input invalidate the
+affected stage cache keys.
 
 ## Documentation and licensing
 

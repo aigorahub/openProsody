@@ -15,12 +15,12 @@ print(result["scorer_auc"])
 print(result["paired_scores"])
 ```
 
-Run `openprosody eval` to write JSON results, or `openprosody report` to
-generate both HTML and JSON; pass `--ungrouped` to inspect the speaker
-leakage diagnostic. By default, acoustic classifiers run with
-speaker-held-out folds and exclude overlapping speakers from training.
-Because the demo has only a handful of clips, treat its numbers as a
-format check rather than a study-level estimate.
+Run `openprosody eval` to write JSON results (adding `--ungrouped` to
+inspect the speaker leakage diagnostic), or run `openprosody report` to
+generate HTML alongside refreshed JSON. By default, acoustic classifiers
+run with speaker-held-out folds and exclude overlapping speakers from
+training. Because the demo has only a handful of clips, treat its numbers
+as a format check rather than a study-level estimate.
 
 The core package computes signal and active-speech measurements using
 NumPy and SciPy. Install an optional extra when you need additional

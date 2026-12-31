@@ -26,8 +26,9 @@ Choose a pattern from the guides below and preview the recipe first.
 Check the planned calls, retry and retake caps, and the plan SHA256, and
 get the operator's approval on that exact plan before making paid calls.
 Then run `openprosody run` with the same recipe, selection flags, and plan
-hash (adding `--offline` for local rendering or cached responses). Any
-change to the plan requires a fresh preview and approval.
+hash. For local rendering or cached responses, pass `--offline` on both
+`dry-run` and `run` so the preview hash matches. Any change to the plan
+requires a fresh preview and approval.
 
 Interpret the report in light of the study question: keep speaker groups
 intact, inspect failed word matches, treat published human acoustic values

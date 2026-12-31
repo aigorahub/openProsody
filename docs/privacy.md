@@ -7,11 +7,11 @@ select Clear keys. The optional local dashboard binds only to loopback
 and turns Streamlit telemetry off.
 
 Local WAV runs skip remote scoring by default unless you pass
-`--score-local`, and dry runs for transcription or decision tagging show
-every planned request beforehand. Passing `--offline` restricts a run to
-cached responses and local computation, though cache files and run
-outputs can still hold transcripts, scores, and audio after an offline
-run.
+`--score-local`, and dry runs for transcription or decision tagging report
+the planned request count, maximum paid calls, arms, and plan hash before
+anything runs. Passing `--offline` restricts a run to cached responses and
+local computation, though cache files and run outputs can still hold
+transcripts, scores, and audio after an offline run.
 
 Comment tables are checked against a field allowlist on CSV headers and
 JSON keys, yet free text and voice recordings can still identify a
