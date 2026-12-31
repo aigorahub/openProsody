@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listen | openProsody</title>
+  <meta name="description" content="Generate and score synthetic speech for consumer, behavioral, and sensory research.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="#listen">openProsody</a>
+    <nav aria-label="Views">
+      <a href="#listen" aria-current="page">Listen</a>
+      <a href="#compare">Compare accents</a>
+      <a href="#try">Try it</a>
+      <a href="#patterns">Patterns</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="message">This page needs JavaScript to play and score speech.</p></noscript>
+
+    <section id="view-listen" class="view" aria-labelledby="listen-title">
+      <div class="intro">
+        <h1 id="listen-title">Hear one sentence said two ways</h1>
+        <p>The voice and the words stay the same in both clips: “<span id="shared-sentence">I think I would try that sample again.</span>” openProsody generates speech like this and scores it for consumer, behavioral, and sensory research.</p>
+      </div>
+      <div id="pair-same"></div>
+      <section class="block" aria-labelledby="same-title">
+        <h2 id="same-title">The words score the same, and the audio separates the clips</h2>
+        <div id="scores-same"></div>
+      </section>
+      <section class="block" aria-labelledby="different-title">
+        <h2 id="different-title">Two different comments in European Portuguese</h2>
+        <p>Sofia reads a different comment in each clip, so the words already separate the scores.</p>
+        <div id="pair-different"></div>
+        <div id="scores-different"></div>
+      </section>
+    </section>
+
+    <section id="view-compare" class="view" aria-labelledby="compare-title" hidden>
+      <div class="intro">
+        <h1 id="compare-title">Compare accents side by side</h1>
+        <p>Choose up to five accents, add a key, and select Run. Every column uses the same delivery.</p>
+      </div>
+      <div class="key-slot"></div>
+      <fieldset id="compare-fields" class="fields filters">
+        <legend class="visually-hidden">Comparison settings</legend>
+        <label>Accents
+          <select id="compare-preset"></select>
+        </label>
+        <label>Provider
+          <select id="compare-provider">
+            <option value="gemini">Gemini</option>
+            <option value="elevenlabs">ElevenLabs</option>
+          </select>
+        </label>
+        <label id="compare-shared-voice">Voice
+          <input id="compare-voice" list="gemini-voices" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Delivery
+          <select id="compare-delivery">
+            <option value="warm">Warm</option>
+            <option value="hesitant">Hesitant</option>
+            <option value="both">Warm and hesitant</option>
+          </select>
+        </label>
+        <label>Retries per call
+          <input id="compare-retries" type="number" min="0" step="1" value="1" inputmode="numeric">
+        </label>
+        <label class="check"><input id="compare-score" type="checkbox"> Score each clip with Gemini Decisions</label>
+      </fieldset>
+      <p id="compare-voice-note" class="note" hidden>ElevenLabs takes the accent from the voice, so each accent has its own voice ID.</p>
+      <div class="run-bar">
+        <button id="compare-run" class="primary" type="button">Run</button>
+        <button id="compare-stop" type="button" hidden>Stop</button>
+        <p id="compare-count" class="count"></p>
+      </div>
+      <p id="compare-message" class="message" role="alert" hidden></p>
+      <div id="compare-table"></div>
+      <div class="actions">
+        <button id="compare-add" type="button">Add accent</button>
+        <button id="compare-csv" type="button" hidden>Download CSV</button>
+        <button id="compare-json" type="button" hidden>Download JSON</button>
+      </div>
+    </section>
+
+    <section id="view-try" class="view" aria-labelledby="try-title" hidden>
+      <div class="intro">
+        <h1 id="try-title">Try your own sentence</h1>
+        <p>Write a sentence, choose a voice, and describe how to say it.</p>
+      </div>
+      <div class="key-slot"></div>
+      <div class="workspace">
+        <div>
+          <fieldset id="try-fields" class="fields">
+            <legend class="visually-hidden">Speech settings</legend>
+            <label class="wide">Sentence
+              <textarea id="try-text" rows="3"></textarea>
+            </label>
+            <label>Provider
+              <select id="try-provider">
+                <option value="gemini">Gemini</option>
+                <option value="elevenlabs">ElevenLabs</option>
+              </select>
+            </label>
+            <label><span id="try-language-label">Language or accent</span>
+              <input id="try-language" list="languages" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="wide"><span id="try-voice-label">Voice</span>
+              <input id="try-voice" list="gemini-voices" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="wide">How to say it
+              <textarea id="try-direction" rows="2"></textarea>
+            </label>
+            <label>Retries per call
+              <input id="try-retries" type="number" min="0" step="1" value="1" inputmode="numeric">
+            </label>
+            <label class="check wide"><input id="try-score" type="checkbox"> Score the clip with Gemini Decisions</label>
+          </fieldset>
+          <div class="run-bar">
+            <button id="try-run" class="primary" type="button">Run</button>
+            <button id="try-stop" type="button" hidden>Stop</button>
+            <p id="try-count" class="count"></p>
+          </div>
+          <p id="try-message" class="message" role="alert" hidden></p>
+        </div>
+        <section class="results" aria-labelledby="results-title">
+          <h2 id="results-title">Your clips</h2>
+          <p id="try-empty" class="empty">Add a key and select Run. Each clip stays here until you close or reload the page.</p>
+          <div id="try-results"></div>
+          <div class="actions">
+            <button id="try-csv" type="button" hidden>Download CSV</button>
+            <button id="try-json" type="button" hidden>Download JSON</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-patterns" class="view" aria-labelledby="patterns-title" hidden>
+      <div class="intro">
+        <h1 id="patterns-title">Start from a study recipe</h1>
+        <p>Each recipe is one YAML file. Copy it, change its texts and voices, and run it with the Python package.</p>
+      </div>
+      <section class="block" aria-labelledby="clips-title">
+        <h2 id="clips-title">Benchmark single clips</h2>
+        <div id="recipes-clips"></div>
+      </section>
+      <section class="block" aria-labelledby="scenes-title">
+        <h2 id="scenes-title">Simulate a conversation</h2>
+        <p>Each scene has several speakers, timed turns, and one recording preset.</p>
+        <div id="recipes-conversation"></div>
+      </section>
+      <section class="block" aria-labelledby="recording-title">
+        <h2 id="recording-title">Simulate the room and the microphone</h2>
+        <p>Add a preset to a recipe to render the same dry speech in that place. Set its intensity to light, medium, or heavy.</p>
+        <dl class="definitions">
+          <div><dt><code>studio</code></dt><dd>Dry speech with no added room, noise, or microphone effect.</dd></div>
+          <div><dt><code>laptop_kitchen</code></dt><dd>A laptop 1.6 m from the speaker, with room echo, fan noise, and small impact sounds.</dd></div>
+          <div><dt><code>phone_call</code></dt><dd>A telephone band with 8-bit coding, automatic gain, and short dropouts.</dd></div>
+          <div><dt><code>focus_group_table</code></dt><dd>One shared table microphone 1.5 m away, with room echo and background voices.</dd></div>
+        </dl>
+      </section>
+      <section class="block" aria-labelledby="install-title">
+        <h2 id="install-title">Run it on your computer</h2>
+        <div id="snippets"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>openProsody by <a href="https://aigora.com">Aigora</a>. The <a href="https://github.com/aigorahub/openProsody">code</a> has an MIT license. The sample clips have separate terms.</p>
+  </footer>
+
+  <template id="key-template">
+    <section class="keys" id="keys" aria-label="API keys">
+      <label>Google key
+        <input id="key-google" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" data-1p-ignore data-lpignore="true" data-bwignore>
+      </label>
+      <label>ElevenLabs key
+        <input id="key-elevenlabs" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" data-1p-ignore data-lpignore="true" data-bwignore>
+      </label>
+      <button id="clear-keys" type="button" disabled>Clear keys</button>
+      <p id="key-notice">Aigora never receives your key, text, or audio. Your browser sends them directly to Google or ElevenLabs.</p>
+      <p id="key-status" class="visually-hidden" role="status"></p>
+    </section>
+  </template>
+  <datalist id="gemini-voices"></datalist>
+  <datalist id="elevenlabs-voices"></datalist>
+  <datalist id="languages"></datalist>
+</body>
+</html>

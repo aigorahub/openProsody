@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openprosody"
+version = "0.1.0"
+description = "In-silico voice studies and prosody benchmarking"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = "MIT"
+license-files = ["LICENSE", "ASSETS_LICENSE.md"]
+dependencies = ["PyYAML>=6", "numpy>=2.1", "scipy>=1.15", "scikit-learn>=1.6"]
+
+[project.optional-dependencies]
+parselmouth = ["praat-parselmouth>=0.4.6"]
+opensmile = ["opensmile>=2.5"]
+wav2vec2 = ["torch>=2.6", "transformers>=4.51", "huggingface-hub>=0.30"]
+dashboard = ["streamlit>=1.44"]
+
+[project.urls]
+Repository = "https://github.com/aigorahub/openProsody"
+
+[project.scripts]
+openprosody = "openprosody.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+openprosody = ["py.typed", "demo_cache.json", "patterns/*.yaml", "prompts/*.yaml", "report/*.html", "eval/*.json"]

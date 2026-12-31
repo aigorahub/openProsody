@@ -1,0 +1,57 @@
+# openProsody
+
+openProsody is an MIT voice study harness with an agent skill, Python CLI,
+native R package, and static browser lab. Version 0.1.0 supports Python
+3.12 through 3.14. Install openprosody==0.1.0 away from the repository, then
+run openprosody demo for an offline example. It writes WAVs, a manifest,
+an evaluation, and a report under runs/demo. The sample audio terms are
+separate from the code license.
+
+## Study workflow
+
+Choose a scientific contrast, choose a packaged recipe, preview the
+exact plan, approve its call cap, run, and read the report. The plan hash
+covers execution inputs and selected provider identities. A change needs
+a new preview. Offline mode reads cached responses and processes local
+inputs. It exits on a missing paid response. Report generation is local.
+
+The six clip recipes are minimal_pairs, negation_hedging,
+involvement_ladder, cross_dialect, noise_crosstalk, and real_comments.
+The three scene recipes are interview_simulation, focus_group_simulation,
+and social_conversation. A scene provides a 24 kHz WAV, sample-offset
+manifest, CSV turns, and RTTM annotations. The studio, laptop_kitchen,
+phone_call, and focus_group_table presets render from shared dry takes.
+
+## Models and data
+
+Gemini and ElevenLabs synthesize speech. Gemini Decisions scores an
+audio-direct arm and transcript views. The views use plain words, heard
+acoustic marks, or all marks. The evidence stage verifies quoted words
+at explicit token offsets. Calibration holds out all constituent
+speakers. The sensBayes export gives one ordered question and one common
+probability scale. Core acoustics run locally. Optional adapters add
+Praat-Parselmouth, openSMILE, or a pinned local XLS-R snapshot.
+
+The CLI supports local WAVs and registered OpenAI-compatible endpoints.
+The operator sets endpoint capabilities, plugin identities, and
+credential variable names. Recipes reference those identities. Local
+audio is excluded from remote scoring unless selected explicitly. The
+browser keeps live keys in memory and uses each provider directly.
+
+## Evaluation
+
+Use speaker-held-out folds and exclude all speakers heard in an overlap
+from training on its fold. Use paired exact sign swaps for at most 20
+voices or seeded Monte Carlo for larger groups. Use a separate ungrouped
+diagnostic, source-only transfer selection, and within-engine and
+within-condition confounding checks. Human acoustic values provide
+reference context. Model scores are estimates.
+
+## Reference
+
+- Agent skill: https://github.com/aigorahub/openProsody/tree/v0.1.0/skills/openprosody
+- Recipe and schema: https://aigorahub.github.io/openProsody/reference/
+- Python guide: https://aigorahub.github.io/openProsody/python/
+- R guide: https://aigorahub.github.io/openProsody/r/
+- Privacy and GDPR: https://aigorahub.github.io/openProsody/privacy/
+- Web lab: https://openprosody.aigora.ai

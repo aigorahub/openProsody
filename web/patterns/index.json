@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "name": "cross_dialect",
+      "file": "cross_dialect.yaml",
+      "question": "Does a model trained on one dialect transfer to another dialect?",
+      "kind": "clips",
+      "voices": 32,
+      "texts": 4,
+      "deliveries": 2,
+      "languages": [
+        "pt-PT",
+        "pt-BR",
+        "es-ES",
+        "es-MX"
+      ]
+    },
+    {
+      "name": "focus_group_simulation",
+      "file": "focus_group_simulation.yaml",
+      "question": "How does a group qualify its initial reaction as other speakers join?",
+      "kind": "conversation",
+      "speakers": 5,
+      "turns": 5,
+      "recording": "focus_group_table"
+    },
+    {
+      "name": "interview_simulation",
+      "file": "interview_simulation.yaml",
+      "question": "How does a follow-up question change the way a product preference is expressed?",
+      "kind": "conversation",
+      "speakers": 2,
+      "turns": 4,
+      "recording": "laptop_kitchen"
+    },
+    {
+      "name": "involvement_ladder",
+      "file": "involvement_ladder.yaml",
+      "question": "How does the level of vocal expression affect scores in each topic?",
+      "kind": "clips",
+      "voices": 8,
+      "texts": 2,
+      "deliveries": 6,
+      "languages": [
+        "en-US"
+      ]
+    },
+    {
+      "name": "minimal_pairs",
+      "file": "minimal_pairs.yaml",
+      "question": "Can the scores separate opposite delivery requests for identical words?",
+      "kind": "clips",
+      "voices": 10,
+      "texts": 1,
+      "deliveries": 2,
+      "languages": [
+        "en-US"
+      ]
+    },
+    {
+      "name": "negation_hedging",
+      "file": "negation_hedging.yaml",
+      "question": "Do negation and politeness change how the scores order identical words?",
+      "kind": "clips",
+      "voices": 8,
+      "texts": 2,
+      "deliveries": 2,
+      "languages": [
+        "en-US"
+      ]
+    },
+    {
+      "name": "noise_crosstalk",
+      "file": "noise_crosstalk.yaml",
+      "question": "How do noise and overlapping speakers change the scores?",
+      "kind": "clips",
+      "voices": 8,
+      "texts": 1,
+      "deliveries": 2,
+      "languages": [
+        "en-US"
+      ]
+    },
+    {
+      "name": "real_comments",
+      "file": "real_comments.yaml",
+      "question": "Which scores agree with the labels in an externally supplied comment table?",
+      "kind": "clips",
+      "voices": 8,
+      "texts": 2,
+      "deliveries": 1,
+      "languages": [
+        "en-US"
+      ]
+    },
+    {
+      "name": "social_conversation",
+      "file": "social_conversation.yaml",
+      "question": "How does shared activity change conversational timing and expressions of preference?",
+      "kind": "conversation",
+      "speakers": 3,
+      "turns": 4,
+      "recording": "laptop_kitchen"
+    }
+  ],
+  "sentences": {
+    "en-US": "I think I would try that sample again.",
+    "pt-PT": "Acho que voltaria a provar esta bebida.",
+    "pt-BR": "Acho que eu provaria essa bebida de novo.",
+    "es-ES": "Creo que volvería a probar esta bebida.",
+    "es-MX": "Creo que volvería a probar esta bebida otra vez."
+  },
+  "deliveries": {
+    "warm": {
+      "direction": "Sound pleased, warm, and willing to try it again.",
+      "tag": "warmly"
+    },
+    "hesitant": {
+      "direction": "Sound reluctant with a small pause and flat finish.",
+      "tag": "hesitantly"
+    }
+  },
+  "speech": {
+    "gemini": {
+      "model": "gemini-3.8-flash-tts",
+      "voices": [
+        "Zephyr",
+        "Puck",
+        "Charon",
+        "Kore",
+        "Fenrir",
+        "Leda",
+        "Orus",
+        "Aoede",
+        "Callirrhoe",
+        "Autonoe",
+        "Enceladus",
+        "Iapetus",
+        "Umbriel",
+        "Algieba",
+        "Despina",
+        "Erinome"
+      ]
+    },
+    "elevenlabs": {
+      "model": "eleven_v4",
+      "voices": [
+        "OZ0L6eISlOejga3XjDFt",
+        "6WwXjDDEMyNmFG95zycZ"
+      ]
+    }
+  },
+  "decision": {
+    "model": "gemini-decision-2",
+    "questions": {
+      "audible_hesitation": {
+        "type": "noul",
+        "instructions": "Does the voice audibly hesitate or lose continuity before expressing a preference?"
+      },
+      "delivery": {
+        "type": "choice",
+        "instructions": "Which delivery best describes the recorded speaker?",
+        "criteria": {
+          "affirmative": "Clear support and willingness.",
+          "reluctant": "Audible reluctance or reserve.",
+          "neutral": "No clear support or reluctance."
+        }
+      },
+      "liking": {
+        "type": "score",
+        "instructions": "What level of liking does the spoken response express on this nine point scale?",
+        "criteria": [
+          "Dislikes it as strongly as the words and delivery suggest.",
+          "Expresses very strong dislike.",
+          "Expresses clear dislike.",
+          "Expresses mild dislike.",
+          "Expresses neither liking nor dislike.",
+          "Expresses mild liking.",
+          "Expresses clear liking.",
+          "Expresses very strong liking.",
+          "Likes it as strongly as the words and delivery suggest."
+        ]
+      }
+    }
+  }
+}

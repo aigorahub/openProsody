@@ -1,0 +1,74 @@
+schema_version: 1
+name: negation_hedging
+question: Do negation and politeness change how the scores order identical words?
+texts:
+- id: polite
+  topic: beverage
+  text: It is fine, I suppose I could have another sip.
+- id: negated
+  topic: beverage
+  text: I would not say I enjoyed it.
+languages:
+- en-US
+voices:
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Zephyr
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Puck
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Charon
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Kore
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Fenrir
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Leda
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Orus
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Aoede
+  language: en-US
+deliveries:
+- id: warm
+  expected: high
+  direction: Sound pleased, warm, and willing to try it again.
+  tag: warmly
+- id: hesitant
+  expected: low
+  direction: Sound reluctant with a small pause and flat finish.
+  tag: hesitantly
+scorers:
+- type: direct_audio
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:direct_audio
+- type: annotated_verbatim
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:prosody_transcript
+- type: decision
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:decision_rubric
+seed: 17
+output:
+  dir: ./runs/negation_hedging
+label_overrides:
+- text_id: negated
+  delivery_id: warm
+  expected: low

@@ -1,0 +1,45 @@
+schema_version: 1
+kind: dialogue
+name: interview_simulation
+question: How does a follow-up question change the way a product preference is expressed?
+participants:
+- speaker_id: host
+  role: interviewer
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Charon
+  language: en-US
+  distance_m: 1.2
+- speaker_id: guest
+  role: respondent
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Leda
+  language: en-US
+  distance_m: 1.4
+turns:
+- turn_id: t01
+  speaker_id: host
+  text: Walk me through what you noticed first.
+  direction: Gently curious.
+- turn_id: t02
+  speaker_id: guest
+  text: The texture was lighter than I expected.
+  direction: Reflective and relaxed.
+  pause_ms: 240
+- turn_id: t03
+  speaker_id: host
+  text: Lighter?
+  direction: A brief rising backchannel.
+  overlap_ms: 120
+- turn_id: t04
+  speaker_id: guest
+  text: I might choose it again, depending on the price.
+  direction: Cautious, with a brief hesitation.
+  pause_ms: 300
+recording:
+  preset: laptop_kitchen
+  intensity: medium
+seed: 17
+output:
+  dir: runs/interview_simulation

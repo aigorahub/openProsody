@@ -1,0 +1,67 @@
+schema_version: 1
+name: real_comments
+question: Which scores agree with the labels in an externally supplied comment table?
+texts:
+- id: sample_high
+  topic: beverage
+  text: I enjoyed the light citrus taste.
+  expected: high
+- id: sample_low
+  topic: beverage
+  text: The aftertaste kept me from taking another sip.
+  expected: low
+languages:
+- en-US
+voices:
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Zephyr
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Puck
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Charon
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Kore
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Fenrir
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Leda
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Orus
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Aoede
+  language: en-US
+deliveries:
+- id: read
+  direction: Read the words at a natural conversational pace.
+scorers:
+- type: direct_audio
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:direct_audio
+- type: annotated_verbatim
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:prosody_transcript
+- type: decision
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:decision_rubric
+seed: 17
+output:
+  dir: ./runs/real_comments
+liking_score_cutoff: 6

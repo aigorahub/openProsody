@@ -1,0 +1,12 @@
+{
+  "name": "openprosody-web-tests",
+  "private": true,
+  "description": "Browser tests for the static web lab in web/",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test:web": "node tests/web_e2e.mjs",
+    "test:web:live": "node tests/web_live.mjs"
+  },
+  "devDependencies": { "playwright": "1.65.1" }
+}

@@ -1,0 +1,10 @@
+instruction: Listen to the speech. Estimate the probability that the speaker likes the sample or supports the stated topic. Give a short reason that cites audible cues.
+criteria:
+  high: The speaker sounds willing, pleased, or supportive.
+  low: The speaker sounds reluctant, displeased, or opposed.
+response_schema:
+  type: OBJECT
+  properties:
+    p_high: {type: NUMBER}
+    cues: {type: STRING}
+  required: [p_high, cues]

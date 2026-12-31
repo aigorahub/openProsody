@@ -1,0 +1,71 @@
+schema_version: 1
+kind: dialogue
+name: focus_group_simulation
+question: How does a group qualify its initial reaction as other speakers join?
+participants:
+- speaker_id: host
+  role: moderator
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Kore
+  language: en-US
+  distance_m: 1.2
+- speaker_id: p1
+  role: participant
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Charon
+  language: en-US
+  distance_m: 1.4
+- speaker_id: p2
+  role: participant
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Leda
+  language: en-US
+  distance_m: 1.6
+- speaker_id: p3
+  role: participant
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Puck
+  language: en-US
+  distance_m: 1.8
+- speaker_id: p4
+  role: participant
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Zephyr
+  language: en-US
+  distance_m: 2.0
+turns:
+- turn_id: t01
+  speaker_id: host
+  text: What stood out when you read about the new packaging?
+  direction: Neutral and interested.
+- turn_id: t02
+  speaker_id: p1
+  text: The instructions seemed easy to follow.
+  direction: Calm and positive.
+  pause_ms: 280
+- turn_id: t03
+  speaker_id: p2
+  text: I thought so too, at first.
+  direction: Quick agreement with a slight reservation.
+  overlap_ms: 130
+- turn_id: t04
+  speaker_id: p3
+  text: I would want a picture showing how it opens.
+  direction: Thoughtful and specific.
+  pause_ms: 220
+- turn_id: t05
+  speaker_id: p4
+  text: A picture would help me as well.
+  direction: Warm agreement.
+  overlap_ms: 100
+recording:
+  preset: focus_group_table
+  intensity: medium
+seed: 17
+output:
+  dir: runs/focus_group_simulation

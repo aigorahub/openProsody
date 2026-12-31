@@ -1,0 +1,98 @@
+schema_version: 1
+name: involvement_ladder
+question: How does the level of vocal expression affect scores in each topic?
+texts:
+- id: booth
+  topic: tasting booth
+  text: I think I would make the same choice again.
+- id: discussion
+  topic: new food technology
+  text: I think I would support that option.
+languages:
+- en-US
+voices:
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Zephyr
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Puck
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Charon
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Kore
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Fenrir
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Leda
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Orus
+  language: en-US
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Aoede
+  language: en-US
+deliveries:
+- id: subtle_warm
+  expected: high
+  direction: Use small, restrained changes in pitch and emphasis. Sound pleased, warm,
+    and willing to try it again.
+  tag: warmly
+  level: subtle
+- id: subtle_hesitant
+  expected: low
+  direction: Use small, restrained changes in pitch and emphasis. Sound reluctant
+    with a small pause and flat finish.
+  tag: hesitantly
+  level: subtle
+- id: conversational_warm
+  expected: high
+  direction: Use ordinary conversational changes in pitch and emphasis. Sound pleased,
+    warm, and willing to try it again.
+  tag: warmly
+  level: conversational
+- id: conversational_hesitant
+  expected: low
+  direction: Use ordinary conversational changes in pitch and emphasis. Sound reluctant
+    with a small pause and flat finish.
+  tag: hesitantly
+  level: conversational
+- id: expressive_warm
+  expected: high
+  direction: Use clear changes in pitch and emphasis. Sound pleased, warm, and willing
+    to try it again.
+  tag: warmly
+  level: expressive
+- id: expressive_hesitant
+  expected: low
+  direction: Use clear changes in pitch and emphasis. Sound reluctant with a small
+    pause and flat finish.
+  tag: hesitantly
+  level: expressive
+scorers:
+- type: direct_audio
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:direct_audio
+- type: annotated_verbatim
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:prosody_transcript
+- type: decision
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:decision_rubric
+seed: 17
+output:
+  dir: ./runs/involvement_ladder

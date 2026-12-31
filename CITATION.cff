@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite this software when you use openProsody in a study."
+title: openProsody
+type: software
+version: 0.1.0
+authors:
+  - family-names: Ennis
+    given-names: John M.
+    affiliation: Aigora
+license: MIT
+repository-code: https://github.com/aigorahub/openProsody
+url: https://aigorahub.github.io/openProsody/

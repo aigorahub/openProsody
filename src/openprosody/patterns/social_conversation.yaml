@@ -1,0 +1,53 @@
+schema_version: 1
+kind: dialogue
+name: social_conversation
+question: How does shared activity change conversational timing and expressions of
+  preference?
+participants:
+- speaker_id: a
+  role: diner
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Aoede
+  language: en-US
+  distance_m: 1.2
+- speaker_id: b
+  role: diner
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Orus
+  language: en-US
+  distance_m: 1.4
+- speaker_id: c
+  role: diner
+  provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Puck
+  language: en-US
+  distance_m: 1.6
+turns:
+- turn_id: t01
+  speaker_id: a
+  text: Should we make this again next week?
+  direction: Bright conversational rise.
+- turn_id: t02
+  speaker_id: b
+  text: Maybe with less lemon next time.
+  direction: Light but hesitant.
+  pause_ms: 200
+- turn_id: t03
+  speaker_id: c
+  text: I liked the lemon.
+  direction: Quick but friendly.
+  overlap_ms: 120
+- turn_id: t04
+  speaker_id: a
+  text: We can put some on the side.
+  direction: Easy and matter of fact.
+  pause_ms: 230
+recording:
+  preset: laptop_kitchen
+  intensity: medium
+seed: 17
+output:
+  dir: runs/social_conversation

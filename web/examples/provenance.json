@@ -1,0 +1,1581 @@
+{
+  "schema_version": 1,
+  "generated_scores": "Fresh reference transcripts, audio scores, and four Gemini Decisions input views. The benchmark provided audio only.",
+  "prompt_sha256": {
+    "direct_audio": "83487eeecf186613311eec02094f8ef82a104b96599b8b553eb1ec04f739f6fd",
+    "prosody_transcript": "ad8213c908c2a114e899b84da4b3a75a46e3fd78fca3d85dde157156c036011f",
+    "decision_rubric": "2e20cec8e179bb89dcff9911a22b49c2d88147fe6b064614ba327a7e3db434b8",
+    "qualitative_evidence": "299cea07d983ed1d732f697053110c41ddc6fdece00f6a1e8076316959c25091"
+  },
+  "license": "../../ASSETS_LICENSE.md",
+  "clips": [
+    {
+      "id": "elevenlabs-positive",
+      "provider": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "Sofia",
+      "voice_id": "MTAejQCmgXMzsj4Dgq5O",
+      "language": "pt-PT",
+      "requested_delivery": "positive",
+      "script_text": "Olhe, gostei mesmo muito deste chocolate. É intenso, derrete-se devagar na boca, e o amargo no fim está muito bem conseguido. Comprava-o já, sem pensar duas vezes.",
+      "source_clip_id": "pt_elevenlabs_Sofia_pos",
+      "generation_context": "Aigora synthetic benchmark speech generated with its ElevenLabs API key. Copied only the embedded audio and synthesis metadata.",
+      "mime": "audio/mpeg",
+      "audio": "elevenlabs-positive.mp3",
+      "sha256": "72d11df948fcb9600d1637cf01fa061a0b2351d2d99281c3ba894e76365204da",
+      "scorer_model": "gemini-4-carbon",
+      "prompts": [
+        "direct_audio",
+        "prosody_transcript",
+        "decision_rubric"
+      ],
+      "transcript": {
+        "plain": "Olhe, gostei mesmo muito deste chocolate. É intenso, derrete-se devagar na boca e o amargo no fim está muito bem conseguido. Comprava-o já, sem pensar duas vezes.",
+        "heard_marks_only": "Olhe, gostei mesmo muito deste chocolate. É intenso, derrete-se devagar na boca e o amargo no fim está muito bem conseguido. Comprava-o já, sem pensar duas vezes.",
+        "all_marks": "Olhe, gostei mesmo muito deste chocolate. É intenso, derrete-se devagar na boca e o amargo no fim está muito bem conseguido. Comprava-o já, sem pensar duas vezes.",
+        "annotated": "Olhe, gostei mesmo muito deste chocolate. É intenso, derrete-se devagar na boca e o amargo no fim está muito bem conseguido. Comprava-o já, sem pensar duas vezes."
+      },
+      "scores": {
+        "direct_audio": {
+          "cues": "Enthusiastic and warm vocal tone, expressive pitch variation, emphatic stress on positive descriptors, and explicit statement of high satisfaction and immediate willingness to buy the chocolate.",
+          "p_high": 0.98
+        },
+        "decision_plain": {
+          "p_high": 0.904579046836232
+        },
+        "decision_annotated": {
+          "p_high": 0.904579046836232
+        }
+      },
+      "heard_word_match": true,
+      "requested_accent": "pt-PT",
+      "title": "Sofia, positive (elevenlabs.io)",
+      "attribution": "elevenlabs.io",
+      "terms": "https://elevenlabs.io/terms-of-use",
+      "publication_scope": "Aigora research showcase under the applicable ElevenLabs subscription terms. Commercial reuse depends on the source subscription and voice terms.",
+      "decision_tags": {
+        "audio_direct": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.9000644533336114,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.9000644533336114,
+              0.0999355466663886
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "audible_hesitation",
+            "raw_pmf": [
+              0.9000644533336114,
+              0.0999355466663886
+            ],
+            "type": "yes_no"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.9078699954984728,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.9078699954984728,
+              0.03559209908383905,
+              0.0565379054176881
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "delivery",
+            "raw_pmf": [
+              0.9078699954984728,
+              0.03559209908383905,
+              0.0565379054176881
+            ],
+            "type": "choice"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8521514866706529,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0005818366347548575,
+              0.00013545683309829686,
+              0.0002210724909602778,
+              0.0005034041570290158,
+              0.0007329937729360347,
+              0.008290954364559745,
+              0.08105574771370977,
+              0.46006153990470955,
+              0.44841699412824243
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "liking",
+            "raw_pmf": [
+              0.0005818366347548575,
+              0.00013545683309829686,
+              0.0002210724909602778,
+              0.0005034041570290158,
+              0.0007329937729360347,
+              0.008290954364559745,
+              0.08105574771370977,
+              0.46006153990470955,
+              0.44841699412824243
+            ],
+            "type": "score"
+          }
+        },
+        "plain_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.9439675945180994,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.9439675945180993,
+              0.05603240548190065
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "audible_hesitation",
+            "raw_pmf": [
+              0.9439675945180993,
+              0.05603240548190065
+            ],
+            "type": "yes_no"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.904579046836232,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.904579046836232,
+              0.037513679586373985,
+              0.05790727357739394
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "delivery",
+            "raw_pmf": [
+              0.904579046836232,
+              0.037513679586373985,
+              0.05790727357739394
+            ],
+            "type": "choice"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8526308860114864,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.00019498928327287425,
+              6.565019861393992e-05,
+              0.00018451005642708073,
+              0.00047064558417969497,
+              0.0006623192664761688,
+              0.010016600930694536,
+              0.11745962895787053,
+              0.4791203303217784,
+              0.3918253254006868
+            ],
+            "pre_normalization_sum": 0.9999999999999999,
+            "question_id": "liking",
+            "raw_pmf": [
+              0.00019498928327287422,
+              6.565019861393991e-05,
+              0.0001845100564270807,
+              0.0004706455841796949,
+              0.0006623192664761687,
+              0.010016600930694534,
+              0.11745962895787052,
+              0.47912033032177836,
+              0.39182532540068676
+            ],
+            "type": "score"
+          }
+        },
+        "heard_marks_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.9439675945180994,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.9439675945180993,
+              0.05603240548190065
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "audible_hesitation",
+            "raw_pmf": [
+              0.9439675945180993,
+              0.05603240548190065
+            ],
+            "type": "yes_no"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.904579046836232,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.904579046836232,
+              0.037513679586373985,
+              0.05790727357739394
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "delivery",
+            "raw_pmf": [
+              0.904579046836232,
+              0.037513679586373985,
+              0.05790727357739394
+            ],
+            "type": "choice"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8526308860114864,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.00019498928327287425,
+              6.565019861393992e-05,
+              0.00018451005642708073,
+              0.00047064558417969497,
+              0.0006623192664761688,
+              0.010016600930694536,
+              0.11745962895787053,
+              0.4791203303217784,
+              0.3918253254006868
+            ],
+            "pre_normalization_sum": 0.9999999999999999,
+            "question_id": "liking",
+            "raw_pmf": [
+              0.00019498928327287422,
+              6.565019861393991e-05,
+              0.0001845100564270807,
+              0.0004706455841796949,
+              0.0006623192664761687,
+              0.010016600930694534,
+              0.11745962895787052,
+              0.47912033032177836,
+              0.39182532540068676
+            ],
+            "type": "score"
+          }
+        },
+        "annotated_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.9439675945180994,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.9439675945180993,
+              0.05603240548190065
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "audible_hesitation",
+            "raw_pmf": [
+              0.9439675945180993,
+              0.05603240548190065
+            ],
+            "type": "yes_no"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.904579046836232,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.904579046836232,
+              0.037513679586373985,
+              0.05790727357739394
+            ],
+            "pre_normalization_sum": 1.0,
+            "question_id": "delivery",
+            "raw_pmf": [
+              0.904579046836232,
+              0.037513679586373985,
+              0.05790727357739394
+            ],
+            "type": "choice"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8526308860114864,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.00019498928327287425,
+              6.565019861393992e-05,
+              0.00018451005642708073,
+              0.00047064558417969497,
+              0.0006623192664761688,
+              0.010016600930694536,
+              0.11745962895787053,
+              0.4791203303217784,
+              0.3918253254006868
+            ],
+            "pre_normalization_sum": 0.9999999999999999,
+            "question_id": "liking",
+            "raw_pmf": [
+              0.00019498928327287422,
+              6.565019861393991e-05,
+              0.0001845100564270807,
+              0.0004706455841796949,
+              0.0006623192664761687,
+              0.010016600930694534,
+              0.11745962895787052,
+              0.47912033032177836,
+              0.39182532540068676
+            ],
+            "type": "score"
+          }
+        }
+      },
+      "decision_model": "gemini-decision-2"
+    },
+    {
+      "id": "elevenlabs-reluctant",
+      "provider": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "Sofia",
+      "voice_id": "MTAejQCmgXMzsj4Dgq5O",
+      "language": "pt-PT",
+      "requested_delivery": "reluctant",
+      "script_text": "Pois... não é mau, mas também não me convence. A bebida está um bocadinho aguada e deixa um travo esquisito no fim. Se calhar não voltava a comprar.",
+      "source_clip_id": "pt_elevenlabs_Sofia_neg",
+      "generation_context": "Aigora synthetic benchmark speech generated with its ElevenLabs API key. Copied only the embedded audio and synthesis metadata.",
+      "mime": "audio/mpeg",
+      "audio": "elevenlabs-reluctant.mp3",
+      "sha256": "c4bfe828439d0aaa12607a5ac5b30315aa88068b29cec02d79df03f45d495259",
+      "scorer_model": "gemini-4-carbon",
+      "prompts": [
+        "direct_audio",
+        "prosody_transcript",
+        "decision_rubric"
+      ],
+      "transcript": {
+        "plain": "Pois, pois, não é mau, mas também não me convence. A bebida está um bocadinho aguada e deixa um travo esquisito no fim. Se calhar não voltava a comprar.",
+        "heard_marks_only": "Pois, [short pause] pois, não é mau, mas também não me convence. A bebida está um bocadinho aguada e deixa um travo esquisito no fim. Se calhar não voltava a comprar.",
+        "all_marks": "Pois, [short pause] pois, não é mau, mas também não me convence. A bebida está um bocadinho aguada e deixa um travo esquisito no fim. Se calhar não voltava a comprar.",
+        "annotated": "Pois, [short pause] pois, não é mau, mas também não me convence. A bebida está um bocadinho aguada e deixa um travo esquisito no fim. Se calhar não voltava a comprar."
+      },
+      "scores": {
+        "direct_audio": {
+          "cues": "Initial sighing and drawn-out hesitation ('pois... pois'), flat unenthusiastic intonation, and explicit criticism stating the drink is watery, leaves a weird aftertaste, and she probably wouldn't buy it again.",
+          "p_high": 0.08
+        },
+        "decision_plain": {
+          "p_high": 0.042305443502808515
+        },
+        "decision_annotated": {
+          "p_high": 0.03859024863408305
+        }
+      },
+      "heard_word_match": false,
+      "requested_accent": "pt-PT",
+      "title": "Sofia, reluctant (elevenlabs.io)",
+      "attribution": "elevenlabs.io",
+      "terms": "https://elevenlabs.io/terms-of-use",
+      "publication_scope": "Aigora research showcase under the applicable ElevenLabs subscription terms. Commercial reuse depends on the source subscription and voice terms.",
+      "decision_tags": {
+        "audio_direct": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.8636752624965145,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.1363247375034855,
+              0.8636752624965145
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.1363247375034855,
+              0.8636752624965145
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.7092387197577622,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.07975153971069497,
+              0.7092387197577622,
+              0.2110097405315429
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.07975153971069497,
+              0.7092387197577622,
+              0.2110097405315429
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8410770303934327,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.005650694399814388,
+              0.043334996113230904,
+              0.3595334313317782,
+              0.5003676136015068,
+              0.07815705747369753,
+              0.010479308805721928,
+              0.001759088521644145,
+              0.000524808081041088,
+              0.0001930016715649805
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.005650694399814388,
+              0.043334996113230904,
+              0.3595334313317782,
+              0.5003676136015068,
+              0.07815705747369753,
+              0.010479308805721928,
+              0.001759088521644145,
+              0.000524808081041088,
+              0.0001930016715649805
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "plain_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.7108823882007269,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.7108823882007269,
+              0.28911761179927303
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.7108823882007269,
+              0.28911761179927303
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.8076715406803664,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.042305443502808515,
+              0.8076715406803664,
+              0.15002301581682503
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.042305443502808515,
+              0.8076715406803664,
+              0.15002301581682503
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8691155902837973,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0014918448447135714,
+              0.014760943081773746,
+              0.3472021648357196,
+              0.5873350198348658,
+              0.046420368240599544,
+              0.0023780937240420125,
+              0.00026887608991102896,
+              9.558315170023799e-05,
+              4.710619667447451e-05
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0014918448447135714,
+              0.014760943081773746,
+              0.3472021648357196,
+              0.5873350198348658,
+              0.046420368240599544,
+              0.0023780937240420125,
+              0.00026887608991102896,
+              9.558315170023799e-05,
+              4.710619667447451e-05
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "heard_marks_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.8921827682842113,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.10781723171578872,
+              0.8921827682842113
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.10781723171578872,
+              0.8921827682842113
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.7975047871044196,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.03859024863408305,
+              0.7975047871044196,
+              0.16390496426149734
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.03859024863408305,
+              0.7975047871044196,
+              0.16390496426149734
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8617158569114549,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.00182798064359611,
+              0.02012909489424968,
+              0.35125909356831597,
+              0.5591124933996136,
+              0.06197336507908357,
+              0.005020017227430173,
+              0.00047699369148881715,
+              0.0001374630959309402,
+              6.349840029121968e-05
+            ],
+            "pre_normalization_sum": 1.0000000000000002,
+            "raw_pmf": [
+              0.0018279806435961105,
+              0.020129094894249685,
+              0.351259093568316,
+              0.5591124933996137,
+              0.06197336507908358,
+              0.0050200172274301735,
+              0.00047699369148881726,
+              0.00013746309593094022,
+              6.34984002912197e-05
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "annotated_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.8921827682842113,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.10781723171578872,
+              0.8921827682842113
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.10781723171578872,
+              0.8921827682842113
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.7975047871044196,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.03859024863408305,
+              0.7975047871044196,
+              0.16390496426149734
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.03859024863408305,
+              0.7975047871044196,
+              0.16390496426149734
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8617158569114549,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.00182798064359611,
+              0.02012909489424968,
+              0.35125909356831597,
+              0.5591124933996136,
+              0.06197336507908357,
+              0.005020017227430173,
+              0.00047699369148881715,
+              0.0001374630959309402,
+              6.349840029121968e-05
+            ],
+            "pre_normalization_sum": 1.0000000000000002,
+            "raw_pmf": [
+              0.0018279806435961105,
+              0.020129094894249685,
+              0.351259093568316,
+              0.5591124933996137,
+              0.06197336507908358,
+              0.0050200172274301735,
+              0.00047699369148881726,
+              0.00013746309593094022,
+              6.34984002912197e-05
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        }
+      },
+      "decision_model": "gemini-decision-2"
+    },
+    {
+      "id": "gemini-positive",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Zephyr",
+      "voice_id": "Zephyr",
+      "language": "en-US",
+      "requested_delivery": "positive",
+      "direction": "Make the approval unmistakable in the voice. Read the exact sentence fluently with no extra words.",
+      "script_text": "I think I would try that sample again.",
+      "generation_context": "Generated for openProsody with the Aigora Gemini API key and an original sample script.",
+      "mime": "audio/wav",
+      "audio": "gemini-positive.wav",
+      "sha256": "da1826bd6ed93b25f0dc31f5616afec0a9d40bbf3fdf75cde02280e0bb80d40f",
+      "scorer_model": "gemini-4-carbon",
+      "prompts": [
+        "direct_audio",
+        "prosody_transcript",
+        "decision_rubric"
+      ],
+      "transcript": {
+        "plain": "I think I would try that sample again.",
+        "heard_marks_only": "I think I would try that sample again.",
+        "all_marks": "I think I would try that sample again.",
+        "annotated": "I think I would try that sample again."
+      },
+      "scores": {
+        "direct_audio": {
+          "cues": "Upbeat, bright tone with lively intonation and positive phrasing indicating genuine willingness and satisfaction.",
+          "p_high": 0.95
+        },
+        "decision_plain": {
+          "p_high": 0.3420581443414512
+        },
+        "decision_annotated": {
+          "p_high": 0.3420581443414512
+        }
+      },
+      "heard_word_match": true,
+      "requested_accent": "en-US",
+      "title": "Zephyr, positive",
+      "attribution": null,
+      "terms": "https://ai.google.dev/gemini-api/terms#use-generated",
+      "publication_scope": "Aigora research showcase under the Gemini API terms for generated content.",
+      "decision_tags": {
+        "audio_direct": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.881059977128338,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.8810599771283378,
+              0.11894002287166218
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.8810599771283378,
+              0.11894002287166218
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.5195747763819445,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.5195747763819445,
+              0.20390158134518868,
+              0.2765236422728668
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.5195747763819445,
+              0.20390158134518868,
+              0.2765236422728668
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8176598850968428,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0015195478284085304,
+              0.0011607878980822825,
+              0.003563713426681424,
+              0.012265211478620251,
+              0.07245324558135373,
+              0.433805025765342,
+              0.3779127542204828,
+              0.08353151211481184,
+              0.0137882016862171
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0015195478284085304,
+              0.0011607878980822825,
+              0.003563713426681424,
+              0.012265211478620251,
+              0.07245324558135373,
+              0.433805025765342,
+              0.3779127542204828,
+              0.08353151211481184,
+              0.0137882016862171
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "plain_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.7883375841299989,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.3483292771208716,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8270846866312929,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "heard_marks_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.7883375841299989,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.3483292771208716,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8270846866312929,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "annotated_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.7883375841299989,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.3483292771208716,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8270846866312929,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        }
+      },
+      "decision_model": "gemini-decision-2"
+    },
+    {
+      "id": "gemini-reluctant",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash-tts",
+      "voice": "Zephyr",
+      "voice_id": "Zephyr",
+      "language": "en-US",
+      "requested_delivery": "reluctant",
+      "direction": "Speak hesitantly, with a short pause and a reluctant finish.",
+      "script_text": "I think I would try that sample again.",
+      "generation_context": "Generated for openProsody with the Aigora Gemini API key and an original sample script.",
+      "mime": "audio/wav",
+      "audio": "gemini-reluctant.wav",
+      "sha256": "8ca3875a5440deb943bb3829410c875c4a243330df9b18d46d456e316b9bed23",
+      "scorer_model": "gemini-4-carbon",
+      "prompts": [
+        "direct_audio",
+        "prosody_transcript",
+        "decision_rubric"
+      ],
+      "transcript": {
+        "plain": "I think I would try that sample again.",
+        "heard_marks_only": "I think I would try that sample again.",
+        "all_marks": "I think I would try that sample again.",
+        "annotated": "I think I would try that sample again."
+      },
+      "scores": {
+        "direct_audio": {
+          "cues": "Hesitant pacing, drawn-out words, and rising, questioning intonation on 'think' and 'try' convey strong doubt and reluctance.",
+          "p_high": 0.15
+        },
+        "decision_plain": {
+          "p_high": 0.3420581443414512
+        },
+        "decision_annotated": {
+          "p_high": 0.3420581443414512
+        }
+      },
+      "heard_word_match": true,
+      "requested_accent": "en-US",
+      "title": "Zephyr, reluctant",
+      "attribution": null,
+      "terms": "https://ai.google.dev/gemini-api/terms#use-generated",
+      "publication_scope": "Aigora research showcase under the Gemini API terms for generated content.",
+      "decision_tags": {
+        "audio_direct": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.5407983542535361,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.45920164574646394,
+              0.5407983542535361
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.45920164574646394,
+              0.5407983542535361
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.3938993897720679,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.3938993897720679,
+              0.30344509431628236,
+              0.30265551591164974
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.3938993897720679,
+              0.30344509431628236,
+              0.30265551591164974
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8437188019610025,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0008352950397648298,
+              0.0009525332650535894,
+              0.0033035803547258923,
+              0.014030786305692466,
+              0.10310694324757125,
+              0.5305053828358033,
+              0.29971184070813195,
+              0.04282752134910711,
+              0.0047261168941495875
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0008352950397648298,
+              0.0009525332650535894,
+              0.0033035803547258923,
+              0.014030786305692466,
+              0.10310694324757125,
+              0.5305053828358033,
+              0.29971184070813195,
+              0.04282752134910711,
+              0.0047261168941495875
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "plain_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.7883375841299989,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.3483292771208716,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8270846866312929,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "heard_marks_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.7883375841299989,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.3483292771208716,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8270846866312929,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        },
+        "annotated_transcript": {
+          "audible_hesitation": {
+            "calibration_status": "raw",
+            "confidence": 0.7883375841299989,
+            "levels": [
+              "no",
+              "yes"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.7883375841299989,
+              0.21166241587000115
+            ],
+            "type": "yes_no",
+            "question_id": "audible_hesitation"
+          },
+          "delivery": {
+            "calibration_status": "raw",
+            "confidence": 0.3483292771208716,
+            "levels": [
+              "affirmative",
+              "reluctant",
+              "neutral"
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.3420581443414512,
+              0.3483292771208716,
+              0.3096125785376772
+            ],
+            "type": "choice",
+            "question_id": "delivery"
+          },
+          "liking": {
+            "calibration_status": "raw",
+            "confidence": 0.8270846866312929,
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "missing_levels": [],
+            "pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "pre_normalization_sum": 1.0,
+            "raw_pmf": [
+              0.0006308635264096644,
+              0.0008929769734099919,
+              0.0036599799767000657,
+              0.017345142116716592,
+              0.13429321589541332,
+              0.4646560991996291,
+              0.32013622105185,
+              0.05253463840879442,
+              0.00585086285107691
+            ],
+            "type": "score",
+            "question_id": "liking"
+          }
+        }
+      },
+      "decision_model": "gemini-decision-2"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "reference": "Sousa et al., Food Research International 238 (2026) 119483, Table 2, page 6",
+  "doi": "10.1016/j.foodres.2026.119483",
+  "population": "European Portuguese tasting booth recordings",
+  "columns": ["chocolate", "plant_based_drink"],
+  "measurement": "Mean and standard deviation",
+  "features": {
+    "pitch_min_hz": [[84.87, 11.55], [84.72, 11.25]],
+    "pitch_max_hz": [[516.65, 67.30], [526.26, 57.08]],
+    "pitch_sd_hz": [[56.19, 14.01], [59.49, 14.31]],
+    "intensity_mean_db": [[52.36, 6.07], [49.34, 8.81]]
+  },
+  "note": "Reference only. Microphone gain affects dB. Table 2 has no F0 range column."
+}

@@ -1,0 +1,9 @@
+instruction: Transcribe the words you hear verbatim. Place optional nonverbal cues such as pauses and laughter in square brackets. Preserve hesitations and filler words. Do not guess words from a reference script.
+criteria:
+  words: Record spoken words in order, in the spoken language.
+  cues: Use square brackets only for descriptions of nonverbal events.
+response_schema:
+  type: OBJECT
+  properties:
+    transcript: {type: STRING}
+  required: [transcript]

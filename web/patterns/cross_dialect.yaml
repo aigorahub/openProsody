@@ -1,0 +1,179 @@
+schema_version: 1
+name: cross_dialect
+question: Does a model trained on one dialect transfer to another dialect?
+texts:
+- id: pt_pt
+  topic: beverage
+  language: pt-PT
+  text: Acho que voltaria a provar esta bebida.
+- id: pt_br
+  topic: beverage
+  language: pt-BR
+  text: Acho que eu provaria essa bebida de novo.
+- id: es_es
+  topic: beverage
+  language: es-ES
+  text: Creo que volvería a probar esta bebida.
+- id: es_mx
+  topic: beverage
+  language: es-MX
+  text: Creo que volvería a probar esta bebida otra vez.
+languages:
+- pt-PT
+- pt-BR
+- es-ES
+- es-MX
+voices:
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Zephyr
+  language: pt-PT
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Puck
+  language: pt-PT
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Charon
+  language: pt-PT
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Kore
+  language: pt-PT
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Fenrir
+  language: pt-PT
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Leda
+  language: pt-PT
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Orus
+  language: pt-PT
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Aoede
+  language: pt-PT
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Callirrhoe
+  language: pt-BR
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Autonoe
+  language: pt-BR
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Enceladus
+  language: pt-BR
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Iapetus
+  language: pt-BR
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Umbriel
+  language: pt-BR
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Algieba
+  language: pt-BR
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Despina
+  language: pt-BR
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Erinome
+  language: pt-BR
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Zephyr
+  language: es-ES
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Puck
+  language: es-ES
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Charon
+  language: es-ES
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Kore
+  language: es-ES
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Fenrir
+  language: es-ES
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Leda
+  language: es-ES
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Orus
+  language: es-ES
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Aoede
+  language: es-ES
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Callirrhoe
+  language: es-MX
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Autonoe
+  language: es-MX
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Enceladus
+  language: es-MX
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Iapetus
+  language: es-MX
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Umbriel
+  language: es-MX
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Algieba
+  language: es-MX
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Despina
+  language: es-MX
+- provider: gemini
+  model: gemini-3.8-flash-tts
+  voice_id: Erinome
+  language: es-MX
+deliveries:
+- id: warm
+  expected: high
+  direction: Sound pleased, warm, and willing to try it again.
+  tag: warmly
+- id: hesitant
+  expected: low
+  direction: Sound reluctant with a small pause and flat finish.
+  tag: hesitantly
+scorers:
+- type: direct_audio
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:direct_audio
+- type: annotated_verbatim
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:prosody_transcript
+- type: decision
+  provider: gemini
+  model: gemini-4-carbon
+  prompt: builtin:decision_rubric
+seed: 17
+output:
+  dir: ./runs/cross_dialect

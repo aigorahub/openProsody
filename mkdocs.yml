@@ -1,0 +1,30 @@
+site_name: openProsody
+site_description: Voice studies and prosody benchmarking
+site_url: https://aigorahub.github.io/openProsody/
+repo_url: https://github.com/aigorahub/openProsody
+repo_name: aigorahub/openProsody
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences
+exclude_docs: |
+  plans/
+hooks:
+  - scripts/mkdocs_discovery.py
+nav:
+  - Getting Started: index.md
+  - Agent Skill Guide: agent-skill.md
+  - Simulation and Scenes: simulation.md
+  - Transcription and Decision Tags: tagging.md
+  - Python Prosody Analysis: python.md
+  - R Prosody Analysis: r.md
+  - Open and Local Models: models.md
+  - Methodological Guardrails: methodology.md
+  - Privacy and GDPR: privacy.md
+  - API and Schema Reference: reference.md

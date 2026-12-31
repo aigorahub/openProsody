@@ -1,0 +1,34 @@
+instruction: Estimate the probability that the speaker likes the sample or supports the topic. Use the supplied transcript. State the evidence in a short sentence.
+criteria:
+  high: The words or marked vocal cues convey approval or willingness.
+  low: The words or marked vocal cues convey disapproval or reluctance.
+response_schema:
+  type: OBJECT
+  properties:
+    p_high: {type: NUMBER}
+    cues: {type: STRING}
+  required: [p_high, cues]
+questions:
+  audible_hesitation:
+    type: yes_no
+    instructions: Does the voice audibly hesitate or lose continuity before expressing a preference?
+  delivery:
+    type: choice
+    instructions: Which delivery best describes the recorded speaker?
+    criteria:
+      affirmative: Clear support and willingness.
+      reluctant: Audible reluctance or reserve.
+      neutral: No clear support or reluctance.
+  liking:
+    type: score
+    instructions: What level of liking does the spoken response express on this nine point scale?
+    criteria:
+      - Dislikes it as strongly as the words and delivery suggest.
+      - Expresses very strong dislike.
+      - Expresses clear dislike.
+      - Expresses mild dislike.
+      - Expresses neither liking nor dislike.
+      - Expresses mild liking.
+      - Expresses clear liking.
+      - Expresses very strong liking.
+      - Likes it as strongly as the words and delivery suggest.

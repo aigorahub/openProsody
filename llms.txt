@@ -1,0 +1,8 @@
+# openProsody
+
+> Reproducible voice studies, acoustic simulation, and speaker-grouped evaluation.
+
+- [Agent skill](https://github.com/aigorahub/openProsody/tree/v0.1.0/skills/openprosody): Select a recipe and use the pinned CLI.
+- [Getting started](https://aigorahub.github.io/openProsody/): Install the release and replay the demo.
+- [API and schema](https://aigorahub.github.io/openProsody/reference/): Read plan, recipe, and manifest fields.
+- [Full technical context](https://aigorahub.github.io/openProsody/llms-full.txt): Workflow and interpretation details.

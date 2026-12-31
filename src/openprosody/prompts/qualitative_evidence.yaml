@@ -1,0 +1,18 @@
+instruction: Select the shortest span of real spoken words that supports each finding. Use the numbered positions in the source transcript.
+criteria:
+  grounding: Cite the exact segment and half-open token range. Include the plain spoken quote from that range.
+response_schema:
+  type: OBJECT
+  properties:
+    findings:
+      type: ARRAY
+      items:
+        type: OBJECT
+        properties:
+          insight: {type: STRING}
+          segment_id: {type: STRING}
+          start_token: {type: INTEGER}
+          end_token: {type: INTEGER}
+          quote: {type: STRING}
+        required: [insight, segment_id, start_token, end_token, quote]
+  required: [findings]

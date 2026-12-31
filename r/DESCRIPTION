@@ -1,0 +1,20 @@
+Package: openprosody
+Type: Package
+Title: Read and Evaluate Prosody Studies
+Version: 0.1.0
+Authors@R: person("John M.", "Ennis", email = "john.m.ennis@aigora.com",
+                  role = c("aut", "cre"))
+Author: John M. Ennis [aut, cre]
+Maintainer: John M. Ennis <john.m.ennis@aigora.com>
+Description: Read voice study and conversation output, extract intervals from
+    Praat TextGrid files, and evaluate scores with speaker-grouped statistics.
+    A wrapper can invoke the corresponding Python command line tool to render
+    audio. Audio rendering is optional for statistical analysis.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.2)
+Imports: jsonlite, stats, utils
+Suggests: testthat (>= 3.0.0), lme4, tuneR, soundgen, rPraat, wrassp, ggplot2
+Config/testthat/edition: 3
+URL: https://github.com/aigorahub/openProsody
+BugReports: https://github.com/aigorahub/openProsody/issues
