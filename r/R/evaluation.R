@@ -224,8 +224,13 @@ openprosody_voice_permutation <- function(differences, seed = 0L) {
   }
   previous <- if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) .GlobalEnv$.Random.seed else NULL
   on.exit({
-    if (is.null(previous)) rm(".Random.seed", envir = .GlobalEnv)
-    else assign(".Random.seed", previous, envir = .GlobalEnv)
+    if (is.null(previous)) {
+      if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) {
+        rm(".Random.seed", envir = .GlobalEnv)
+      }
+    } else {
+      assign(".Random.seed", previous, envir = .GlobalEnv)
+    }
   }, add = TRUE)
   set.seed(as.integer(seed %% 2147483647))
   draws <- 100000L
