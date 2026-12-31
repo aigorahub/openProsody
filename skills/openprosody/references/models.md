@@ -8,32 +8,33 @@ openprosody init minimal_pairs study.yaml
 openprosody dry-run study.yaml --provider all
 ```
 
-Gemini speech uses a Gemini API key. Decisions use the same provider
-with a separate model and endpoint. ElevenLabs v4 uses a voice ID from
-its library. Use a current Infinity voice such as Talia for the English
-recipe, or another registered voice that matches the language of the
-text. The Python adapter requests PCM at 24 kHz and frames it as WAV.
-For existing recordings, use `provider: local` with a WAV directory.
+Gemini speech synthesis and Gemini Decisions share the same Gemini API
+key across separate models and endpoints. ElevenLabs v4 requires a voice
+ID from its library, such as the current Infinity voice Talia for English
+or another registered voice matching the language of the text, and the
+Python adapter requests 24 kHz PCM and frames it as WAV. For existing
+recordings, set `provider: local` with a WAV directory.
 
-To use an OpenAI-compatible server, define a profile in an operator-owned
-JSON file and point `OPENPROSODY_PROFILES` to it. Give the profile an
-endpoint including its version prefix, a revision, and declared capabilities.
-Put the name of any credential environment variable in the profile. Keep
-credential values outside recipes and profiles.
+To connect an OpenAI-compatible server, add a profile to an operator-owned
+JSON file and point `OPENPROSODY_PROFILES` to it, specifying the base URL
+with its version prefix, a revision, declared capabilities, and the name
+of any credential environment variable (never the secret value itself).
 
-- `tts` uses `/v1/audio/speech`.
-- `chat_text` and `chat_audio` use `/v1/chat/completions`. Declare audio
-  only when the server accepts WAV audio input in the supported format.
-- `decision_pmf` allows a registered scorer to return probabilities
-  or label log probabilities for decisions.
+- `tts` calls `/v1/audio/speech`.
+- `chat_text` and `chat_audio` call `/v1/chat/completions`; declare
+  `chat_audio` only when the server accepts WAV audio input in the
+  supported format.
+- `decision_pmf` lets a registered scorer return probabilities or label
+  log probabilities for decisions.
 
-Register a Python callable with `openprosody.plugins.register_callable`
-or specify a command in the operator file with a fixed executable, its
-argument vector, revision, capability, and optional timeout. Commands
-take JSON on stdin and emit WAV or JSON on stdout. Bump the revision
-when the implementation changes.
+You can also register a Python callable through
+`openprosody.plugins.register_callable` or define a fixed executable in
+the operator file with its `argv`, `revision`, `capabilities`, and an
+optional `timeout`. Command plugins read JSON on stdin and write WAV or
+JSON on stdout; bump the revision whenever the implementation changes.
 
-A recipe chooses a profile or plugin ID. It cannot install code, choose an
-unregistered command or endpoint, or name a credential variable. Calls
-refuse redirects. The resolved identity is bound into the plan and cache
-key, so switching the endpoint or plugin requires a new preview.
+Recipes may only select an existing profile or plugin ID: they cannot
+install code, invoke an unregistered command or endpoint, or name a
+credential variable, and HTTP calls refuse redirects. Because the
+resolved adapter identity is part of the plan and cache key, switching an
+endpoint or plugin requires a new preview.

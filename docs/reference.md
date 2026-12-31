@@ -12,39 +12,42 @@
 | `analyze` | Runs transcript, evidence, or decision analysis with an explicit output path. |
 | `ui` | Opens the optional dashboard on loopback. |
 
-Use the same recipe, provider selection, output path, and retry settings
-for preview and run. Set `--plan-hash` to the value from preview and
-`--yes` after approval. A cache miss under `--offline` exits with a
-nonzero status. The cache key binds the exact bytes and request settings.
+Pass the same recipe, provider selection, output path, and retry settings
+to preview and execution, adding `--plan-hash` and `--yes` once the plan
+is approved. Under `--offline`, any missing paid response exits with a
+nonzero status because each cache key binds the exact request bytes and
+settings.
 
 ## Recipe fields
 
-A clip recipe has `schema_version: 1`, `name`, `question`, `languages`,
-`texts`, `voices`, `deliveries`, and `output.dir`. You can set
-`seed`, `max_retries`, `max_retakes`, `recording`, `transforms`,
-`scorers`, and `extractors`. Voice rows use `provider`, `model`, and
-`voice_id`. Set the voice language when pairing language-tagged texts.
+A clip recipe requires `schema_version: 1`, `name`, `question`,
+`languages`, `texts`, `voices`, `deliveries`, and `output.dir`, with
+optional `seed`, `max_retries`, `max_retakes`, `recording`, `transforms`,
+`scorers`, and `extractors`. Voice entries specify `provider`, `model`,
+and `voice_id`, plus `language` when pairing language-tagged texts.
 
-Comment CSV and JSON rows require `id`, `topic`, and `text`. Optional fields
-are `language`, `dialect`, `liking_score`, `expected`, and `control`.
-The label comes from a matching `label_overrides` row, then the text or
-comment label including a mapped score, then the delivery default.
-`control: true` excludes the row from labeled tests.
+Comment CSV and JSON rows require `id`, `topic`, and `text`, and accept
+optional `language`, `dialect`, `liking_score`, `expected`, and `control`.
+Expected labels resolve in order from a matching `label_overrides` entry,
+then the text or comment row (including a mapped liking score), and
+finally the delivery default. Rows marked `control: true` stay out of
+labeled accuracy tests.
 
-A scene uses `kind: dialogue`, a participant list, a turns list, and
-one recording configuration. Turn entries contain speaker and turn
-IDs, text, direction, and optional pause or overlap milliseconds.
+A scene recipe sets `kind: dialogue` with a `participants` list, a
+`turns` list, and one recording configuration. Each turn specifies a
+speaker ID, turn ID, text, direction, and optional pause or overlap in
+milliseconds.
 
 ## Outputs and Python entry points
 
-Clip manifests use `schema_version: 1` and include `clips`, `plan_hash`,
-and `paid_calls`. A clip records `expected`, `condition`, `speaker_ids`,
-`target_speaker`, the audio hash and path, and the scorer and acoustic
-fields. Evaluation JSON records grouped metrics, strata, and separate
-clean and degraded checks. A dialogue manifest stores turn ranges in
-samples and all overlapping speaker IDs.
+Clip manifests carry `schema_version: 1`, `clips`, `plan_hash`, and
+`paid_calls`. Each clip records `expected`, `condition`, `speaker_ids`,
+`target_speaker`, the audio hash and path, and all scorer and acoustic
+fields. Evaluation JSON stores grouped metrics, strata, and separate
+clean and degraded checks, while dialogue manifests store turn ranges in
+samples alongside every overlapping speaker ID.
 
-Use `openprosody.workflow.resolve_run()` for a plan and
-`openprosody.workflow.run_confirmed()` for execution with a resolver
-and an approved hash. Use `openprosody.eval.evaluate()` for assessment
-and `openprosody.analysis.tokens.views()` for transcript views.
+In Python, call `openprosody.workflow.resolve_run()` to build a plan,
+`openprosody.workflow.run_confirmed()` to execute an approved hash,
+`openprosody.eval.evaluate()` to score a manifest, and
+`openprosody.analysis.tokens.views()` to build the three transcript views.

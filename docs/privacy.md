@@ -1,23 +1,26 @@
 # Data flow and GDPR
 
-The packaged demo replays synthetic audio and recorded scores locally.
-The static web lab sends live requests directly to the selected
-provider. It keeps keys in memory and provides Clear keys. The local
-dashboard binds to loopback and disables Streamlit telemetry.
+The packaged demo replays synthetic audio and recorded scores locally. In
+the static web lab, live requests go directly from your browser to the
+selected provider while API keys stay in memory until you reload or
+select Clear keys. The optional local dashboard binds only to loopback
+and turns Streamlit telemetry off.
 
-Local WAV runs skip remote scoring by default. The `--score-local`
-option includes remote scorers selected in the recipe. Live transcription
-and decision plans show which calls they will send. Use `--offline` to
-restrict a run to cached responses and local processing. The cache and
-run outputs can contain transcripts, scores, and audio even when the
-command is offline.
+Local WAV runs skip remote scoring by default unless you pass
+`--score-local`, and dry runs for transcription or decision tagging show
+every planned request beforehand. Passing `--offline` restricts a run to
+cached responses and local computation, though cache files and run
+outputs can still hold transcripts, scores, and audio after an offline
+run.
 
-Comment inputs use a field allowlist. It checks the header and JSON keys.
-Prose and audio can still identify an individual. Keep controlled inputs,
-cache files, and outputs within the storage and sharing rules of your study.
+Comment tables are checked against a field allowlist on CSV headers and
+JSON keys, yet free text and voice recordings can still identify a
+person. Keep controlled inputs, caches, and outputs inside the storage
+and sharing boundaries of your study.
 
-A recording can contain personal data when it relates to a person who
-is identifiable. Under GDPR Articles 4 and 9, the special category for
-biometric data concerns processing for unique identification. Review
-which rules apply to the data and purpose of the study.
+A voice recording can contain personal data whenever it relates to an
+identifiable individual. Under GDPR Articles 4 and 9, the special
+category for biometric data applies to specific technical processing for
+unique identification, so review which rules govern your data and
+research purpose before collecting or sharing human speech.
 [GDPR, Articles 4 and 9](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/)

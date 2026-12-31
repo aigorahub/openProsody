@@ -18,13 +18,13 @@ exclude_docs: |
 hooks:
   - scripts/mkdocs_discovery.py
 nav:
-  - Getting Started: index.md
-  - Agent Skill Guide: agent-skill.md
-  - Simulation and Scenes: simulation.md
-  - Transcription and Decision Tags: tagging.md
-  - Python Prosody Analysis: python.md
-  - R Prosody Analysis: r.md
-  - Open and Local Models: models.md
-  - Methodological Guardrails: methodology.md
+  - Getting started: index.md
+  - Agent skill guide: agent-skill.md
+  - Simulation and scenes: simulation.md
+  - Transcription and decision tags: tagging.md
+  - Python prosody analysis: python.md
+  - R prosody analysis: r.md
+  - Open and local models: models.md
+  - Methodological guardrails: methodology.md
   - Privacy and GDPR: privacy.md
-  - API and Schema Reference: reference.md
+  - API and schema reference: reference.md

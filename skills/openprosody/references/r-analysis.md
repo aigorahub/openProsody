@@ -23,21 +23,22 @@ scores <- vapply(clips, function(clip) clip$scores$direct_audio$p_high, numeric(
 openprosody_auc(labels, scores)
 ```
 
-Use `read_openprosody_dialogue()` for turns and `read_praat_textgrid()` for
-interval and point tiers. Use `openprosody_run_cli()` with an argument
-vector to call the installed Python renderer. It returns the exit status
-and output lines.
+Read timed turns with `read_openprosody_dialogue()` and Praat interval or
+point tiers with `read_praat_textgrid()`. When you want to run the Python
+renderer from R, pass an argument vector to `openprosody_run_cli()`,
+which returns the exit status and output lines.
 
-Use `openprosody_loso_folds()` to remove related speakers from each training
-fold. Run `openprosody_voice_permutation()` on voice-level pairs or a list of
-within-voice contrasts. It uses exact swaps through 20 voices and seeded
-Monte Carlo for larger groups. The sign test uses voice wins and losses.
-Use the confounding audit with shared out-of-fold predictions when comparing
-with Python. `openprosody_lme4_formula()` constructs a mixed-model formula
-with a speaker random intercept. Fit it separately with `lme4`.
+Build overlap-aware speaker holdouts with `openprosody_loso_folds()`,
+then evaluate paired contrasts using `openprosody_voice_permutation()`
+(exact swaps through 20 voices, seeded Monte Carlo above 20) and
+`openprosody_voice_sign_test()` for voice-level wins and losses. Pass
+shared out-of-fold predictions to `openprosody_confounding_audit()` when
+comparing Python and R directly, and construct a mixed-model formula with
+a speaker random intercept using `openprosody_lme4_formula()` to fit with
+`lme4`.
 
-`openprosody_sousa_context()` returns Sousa et al. Table 2 reference values.
-Use `rPraat` for other Praat workflows, `tuneR` for waveform work, `soundgen`
-for acoustic synthesis, and `wrassp` for speech analysis. Install these
-optional packages when you need them. Keep package-specific measurements
-separate until you verify their units and windows.
+`openprosody_sousa_context()` returns the Sousa et al. Table 2 reference
+values. Install optional audio packages as needed (`rPraat` for Praat
+files, `tuneR` for waveforms, `soundgen` for synthesis, and `wrassp` for
+speech analysis), keeping each package's measurements separate until you
+verify its units and time windows.

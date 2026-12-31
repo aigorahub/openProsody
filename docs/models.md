@@ -1,18 +1,19 @@
 # Configure open and local models
 
-A recipe selects a voice provider and model. Gemini uses
-`GEMINI_API_KEY` or `GOOGLE_API_KEY`. ElevenLabs uses
-`ELEVENLABS_API_KEY` and current voice library IDs. The ElevenLabs
-adapter requests 24 kHz PCM and returns WAV bytes to the study.
-Both service credentials come from the process environment.
+Each recipe selects a voice provider and model, reading service
+credentials from environment variables. Gemini reads `GEMINI_API_KEY` or
+`GOOGLE_API_KEY`, while ElevenLabs reads `ELEVENLABS_API_KEY` with
+current voice library IDs and requests 24 kHz PCM that openProsody frames
+as WAV.
 
-For local recordings, set the voice provider to `local`, its model to
-`wav`, and the recipe's `local_audio` to a WAV folder. Clip names use
-`text-id~voice-id~delivery-id.wav` and percent-encode path characters in IDs.
-A scene uses turn IDs. The CLI skips remote scoring for local clips unless
-you pass `--score-local`.
+For existing recordings, set the voice provider to `local`, the model to
+`wav`, and `local_audio` to your WAV directory. Clip filenames follow
+`text-id~voice-id~delivery-id.wav` (percent-encoding path characters in
+IDs), while scenes match WAV files by turn ID. Remote scoring skips local
+clips unless you pass `--score-local`.
 
-This operator-owned JSON file registers a local OpenAI-compatible service.
+To connect a local OpenAI-compatible server, register it in an
+operator-owned JSON file:
 
 ```json
 {
@@ -26,17 +27,18 @@ This operator-owned JSON file registers a local OpenAI-compatible service.
 }
 ```
 
-Point `OPENPROSODY_PROFILES` to that file. Select
-`provider: openai_compat` and `profile_id: local-model` in the recipe.
-Standalone decisions use `--profile local-model --model MODEL_ID`.
-The speech adapter uses `/audio/speech`. The scoring adapter uses
-`/chat/completions`. Advertise only capabilities the endpoint supports.
-A credential-bearing endpoint outside loopback requires HTTPS.
+Point `OPENPROSODY_PROFILES` to that JSON file, then set
+`provider: openai_compat` and `profile_id: local-model` in the recipe (or
+pass `--profile local-model --model MODEL_ID` for standalone decisions).
+Speech requests call `/audio/speech` and scoring calls
+`/chat/completions`. Declare only the capabilities your server actually
+supports, and note that any credential-bearing endpoint outside loopback
+requires HTTPS.
 
-As an alternative, register an in-process Python callable or a fixed
-command in the operator's `plugins` mapping. Commands receive JSON on
-stdin and return WAV or JSON bytes on stdout. Specify `argv`,
-`revision`, `capabilities`, and an optional `timeout` in seconds.
-A recipe can refer to an existing `plugin_id`. Only the operator can
-authorize an executable, endpoint, or credential variable. Changing the
-resolved adapter identity invalidates old plans and cache entries.
+You can also register an in-process Python callable or a fixed command
+under the operator's `plugins` mapping, where commands read JSON on stdin
+and write WAV or JSON bytes on stdout using declared `argv`, `revision`,
+`capabilities`, and an optional `timeout` in seconds. Recipes can select
+an existing `plugin_id`, but only the operator can authorize an
+executable, endpoint, or credential variable. Changing a resolved adapter
+identity invalidates older plans and cache entries.

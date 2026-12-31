@@ -59,21 +59,23 @@ openprosody report runs/minimal_pairs/manifest.json
 ```
 
 The four presets are `studio`, `laptop_kitchen`, `phone_call`, and
-`focus_group_table`. Each accepts `light`, `medium`, or `heavy` intensity
-and explicit DSP settings. Studio provides the low-interference baseline.
+`focus_group_table`. Each preset accepts `light`, `medium`, or `heavy`
+intensity as well as explicit DSP settings, with `studio` as the
+low-interference baseline.
 
-The chain applies distance, delay, and room response to the dry takes.
-Room noise, babble, and impulses enter before microphone EQ. Microphone
-self-noise and mains hum enter before preamp or automatic gain control.
-Saturation precedes the optional phone band, downsampling, quantization,
-and packet loss. Gain stays fixed against the shared reference. Keep one
-dry take for each delivery so recording effects do not change the
-underlying performance.
+Audio rendering follows the physical signal chain in order: dry takes
+pass through distance, delay, and room response; room noise, babble, and
+impulses enter before microphone EQ; microphone self-noise and mains hum
+enter before preamp or automatic gain control; and saturation precedes
+the optional telephone band, downsampling, quantization, and packet loss.
+Gain stays fixed against the shared speech reference, and keeping one dry
+take per delivery ensures recording effects never alter the underlying
+performance.
 
-For a scene, use the `dialogue` command with the recipe path and the
-approved plan hash, as with a clip run. It writes a 24 kHz WAV,
-`dialogue_manifest.json`, `turns.csv`, and `diarization.rttm`. Set each turn's
-pause or overlap in milliseconds. Supply external babble WAVs from
-speakers outside the study, or use the seeded bed in the focus-group
-preset. Use local participant WAVs named by turn ID to render without
-a service.
+For a multi-speaker scene, run `openprosody dialogue` with the recipe
+path and approved plan hash, just as with a clip run. It writes a 24 kHz
+WAV, `dialogue_manifest.json`, `turns.csv`, and `diarization.rttm`,
+honoring each turn's pause or overlap in milliseconds. Supply external
+babble WAVs from speakers outside the study (or rely on the seeded bed in
+the focus-group preset), and supply local participant WAVs named by turn
+ID whenever you want to render without a speech service.
