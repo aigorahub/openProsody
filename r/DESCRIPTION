@@ -2,19 +2,29 @@ Package: openprosody
 Type: Package
 Title: Read and Evaluate Prosody Studies
 Version: 0.1.0
-Authors@R: person("John M.", "Ennis", email = "john.m.ennis@aigora.com",
-                  role = c("aut", "cre"))
-Author: John M. Ennis [aut, cre]
+Authors@R: c(
+    person("John M.", "Ennis", email = "john.m.ennis@aigora.com",
+           role = c("aut", "cre")),
+    person("Aigora", role = "cph")
+  )
+Author: John M. Ennis [aut, cre], Aigora [cph]
 Maintainer: John M. Ennis <john.m.ennis@aigora.com>
-Description: Read voice study and conversation output, extract intervals from
-    Praat TextGrid files, and evaluate scores with speaker-grouped statistics.
-    A wrapper can invoke the corresponding Python command line tool to render
-    audio. Audio rendering is optional for statistical analysis.
+Description: Reads voice study and conversation manifests from 'openProsody',
+    extracts interval and point tiers from 'Praat' 'TextGrid' files, and
+    evaluates vocal scores with speaker-grouped cross-validation folds, exact
+    within-voice permutation tests, sign tests, and confounding audits.
+    Includes published human acoustic reference values from Sousa et al. (2026)
+    <doi:10.1016/j.foodres.2026.119483> and a mixed-effects formula helper for
+    'lme4'. An optional wrapper invokes the companion 'Python' command line
+    tool to render audio; statistical analysis requires no 'Python'
+    installation.
 License: MIT + file LICENSE
 Encoding: UTF-8
+Language: en-US
 Depends: R (>= 4.2)
 Imports: jsonlite, stats, utils
-Suggests: testthat (>= 3.0.0), lme4, tuneR, soundgen, rPraat, wrassp, ggplot2
+Suggests: testthat (>= 3.0.0), lme4
 Config/testthat/edition: 3
-URL: https://github.com/aigorahub/openProsody
+URL: https://github.com/aigorahub/openProsody,
+    https://aigorahub.github.io/openProsody/
 BugReports: https://github.com/aigorahub/openProsody/issues

@@ -1,6 +1,7 @@
 test_that("manifest readers retain speaker and sample boundaries", {
   root <- tempfile()
   dir.create(root)
+  on.exit(unlink(root, recursive = TRUE), add = TRUE)
   jsonlite::write_json(list(schema_version = 1L, clips = list(list(
     id = "one", target_speaker = "a", speaker_ids = c("a", "b")
   ))), file.path(root, "manifest.json"), auto_unbox = TRUE)
@@ -14,6 +15,7 @@ test_that("manifest readers retain speaker and sample boundaries", {
 
 test_that("TextGrid long and short tiers preserve interval times and escaped quotes", {
   path <- tempfile(fileext = ".TextGrid")
+  on.exit(unlink(path), add = TRUE)
   writeLines(c(
     'File type = "ooTextFile"', 'Object class = "TextGrid"', '',
     'xmin = 0', 'xmax = 2', 'tiers? <exists>', 'size = 1', 'item []:',
