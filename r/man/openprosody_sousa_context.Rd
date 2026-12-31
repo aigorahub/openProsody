@@ -20,7 +20,7 @@ intercept.}
 \value{
 \code{openprosody_sousa_context()} returns a named list parsed from the
 bundled \code{sousa_table2.json} reference file containing source metadata and
-published feature reference ranges.
+published feature means and standard deviations.
 
 \code{openprosody_lme4_formula()} returns a base R \code{\link[stats]{formula}}
 object with a \code{(1 | speaker)} random intercept ready to pass to

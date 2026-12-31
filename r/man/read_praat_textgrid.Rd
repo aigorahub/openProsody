@@ -27,15 +27,17 @@ A data frame with one row per interval or point and four columns:
 }
 }
 \examples{
-tg <- tempfile(fileext = ".TextGrid")
-on.exit(unlink(tg), add = TRUE)
+local({
+  tg <- tempfile(fileext = ".TextGrid")
+  on.exit(unlink(tg), add = TRUE)
 
-writeLines(c(
-  'File type = "ooTextFile short"',
-  '"TextGrid"', '0', '1.5', '<exists>', '1',
-  '"IntervalTier"', '"speaker"', '0', '1.5', '1',
-  '0.2', '1.2', '"hello"'
-), tg)
+  writeLines(c(
+    'File type = "ooTextFile short"',
+    '"TextGrid"', '0', '1.5', '<exists>', '1',
+    '"IntervalTier"', '"speaker"', '0', '1.5', '1',
+    '0.2', '1.2', '"hello"'
+  ), tg)
 
-read_praat_textgrid(tg)
+  read_praat_textgrid(tg)
+})
 }
