@@ -1,12 +1,13 @@
 # Contribute a change
 
-Describe the experiment or failure that the change addresses. Use a
-synthetic fixture and a small local regression case. Put credentials in
-the environment. Keep participant data, paid request caches, and
-provider outputs out of a pull request unless they are cleared fixtures
-with provenance and terms.
+Start by describing the experiment or failure your change addresses, and
+include a synthetic fixture with a small local regression test. Keep
+credentials in environment variables, and leave participant data, paid
+request caches, and provider outputs out of pull requests unless they are
+cleared fixtures with provenance and license terms.
 
-Set up Python 3.12 to 3.14 and Node 22 in a checkout.
+Set up Python 3.12 through 3.14 and Node 22 in your checkout, then run
+the local test suites.
 
 ```sh
 python -m pip install -e '.[dashboard]'
@@ -17,15 +18,16 @@ npx playwright install chromium webkit
 npm run test:web
 ```
 
-If you change a packaged recipe or the decision rubric, update the web
-copies with `python scripts/sync_web_patterns.py`. Run
-`R CMD check --no-manual r/` for R changes and
+Whenever you edit a packaged recipe or the decision rubric, refresh the
+web copies with `python scripts/sync_web_patterns.py`. For R changes, run
+`R CMD check --no-manual r/` (setting `_R_CHECK_FORCE_SUGGESTS_=false`
+when optional audio packages are absent) and run
 `python scripts/parity_smoke.py` after installing the R package.
-Set `_R_CHECK_FORCE_SUGGESTS_=false` when optional audio packages are absent.
 
-Install `mkdocs-material` and run `mkdocs build --strict` to check the
-public docs. Put runnable skill CLI examples in shell fences. CI executes
-these snippets outside the checkout against both build artifacts with no
-network access. Run the same smoke in an installed venv by invoking
-`scripts/skill_smoke.py` with its Python under an OS network restriction.
-The default test suite uses fixtures. Live checks are run separately.
+To verify the documentation, install `mkdocs-material` and run
+`mkdocs build --strict`. Place runnable skill CLI examples inside shell
+fences so CI can execute them outside the checkout against both built
+distributions with no network access. You can run the same smoke check
+locally by invoking `scripts/skill_smoke.py` from an installed virtual
+environment under an OS network restriction. The default test suite runs
+on fixtures, and live provider checks are kept separate.

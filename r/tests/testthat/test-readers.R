@@ -44,6 +44,11 @@ test_that("reference values and mixed effects formula are available", {
   expect_equal(openprosody_sousa_context()$features$pitch_sd_hz[[2]][[1]], 59.49)
   form <- openprosody_lme4_formula("liking", c("condition", "level"), "voice")
   expect_equal(all.vars(form), c("liking", "condition", "level", "voice"))
+})
+
+test_that("lme4 parses the mixed effects formula when installed", {
+  skip_if_not_installed("lme4")
+  form <- openprosody_lme4_formula("liking", c("condition", "level"), "voice")
   values <- data.frame(
     liking = seq_len(12), condition = rep(c("clean", "room"), 6),
     level = rep(c("low", "low", "high"), 4), voice = rep(c("a", "b", "c"), each = 4)

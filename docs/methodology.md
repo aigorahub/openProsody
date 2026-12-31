@@ -1,29 +1,31 @@
 # Design a defensible voice study
 
-Pair identical words when the question is about delivery. For recording
-effects, keep the dry performance fixed. Record the expected label
-independently of the model's judgment. For neutral controls, report the
-mark rate separately from labeled accuracy.
+Pair identical words when your question is about vocal delivery, and keep
+the dry performance fixed when you are testing recording effects. Record
+each expected label independently of the model's judgment, and report
+neutral control mark rates separately from labeled accuracy.
 
-Use the speaker group as the independent unit. For mixed clips, exclude
-every overlapping speaker from training when that clip is in the test
-fold. Tune transfer models on the source group only. Report the results
-on target voices and on target voices absent from training. The
-ungrouped split is a leakage diagnostic.
+Treat the speaker group as the independent statistical unit. On mixed
+clips, exclude every overlapping speaker from training whenever that clip
+is in the test fold. Tune dialect or condition transfer models on the
+source group only, then report results on target voices overall and on
+target voices absent from training. Keep the ungrouped split strictly as
+a leakage diagnostic.
 
-Keep raw and calibrated scores separate. Average contrasts within each
-voice and use voice-level swaps for a paired test. For 20 voices or
-fewer, enumerate signs exactly. The two-sided no-ties bound is
-`2 / 2^n`; equal statistics can raise the smallest attainable p-value.
-Above 20 voices, report the seed and draw count. Report the number of
-voices, clips, and pairs. Note the number of comparisons and report
-confounding checks within engines and conditions.
+Report raw and calibrated scores separately. Average contrasts within
+each voice and permute signs at the voice level: exact sign enumeration
+runs through 20 voices (with a two-sided no-ties lower bound of
+`2 / 2^n`, which ties can raise), and larger groups report the random
+seed and draw count. Alongside every test, report the number of voices,
+clips, pairs, and comparisons, together with within-engine and
+within-condition confounding checks.
 
-Use the original speech for the clean heard-word check. Interpret a
-degraded transcript independently and keep the clip in the test when
-degradation changes the heard words. Report pitch and intensity as
-signal measures with defined units. Microphone gain affects intensity.
+Run the clean heard-word check on the original speech rather than the
+degraded clip. Interpret a degraded transcript separately, and keep
+degraded clips in the evaluation even when noise alters the recognized
+words. Report pitch and intensity as physical signal measurements with
+stated units, noting that microphone gain changes intensity.
 
-Sousa and colleagues report human acoustic results in Table 2. Use the
-values as reference context for the measurements.
+Sousa and colleagues report published human acoustic values in Table 2;
+use those numbers as reference context for your measurements.
 [Food Research International, Table 2](https://doi.org/10.1016/j.foodres.2026.119483)

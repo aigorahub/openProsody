@@ -5,15 +5,15 @@ description: Plan, simulate, score, and evaluate paired voice studies with the o
 
 # Run a voice study
 
-Start with the research question. Decide what to vary and what to keep
-fixed. For delivery, pair the same words within each voice. For recording
-effects, render each condition from the same dry take.
+Start with the research question and decide what varies while everything
+else stays fixed. To test vocal delivery, pair identical words within each
+voice; to test recording effects, render every condition from the same dry
+take.
 
-In a clean Python 3.12 to 3.14 environment anywhere on disk, install
-`pip install openprosody==0.1.0`. You can also use
-`uvx --from openprosody==0.1.0 openprosody` as the launcher and append
-the desired subcommand. The demo uses the bundled recording and scoring
-cache without provider calls.
+In a clean Python 3.12 through 3.14 environment anywhere on disk, install
+`pip install openprosody==0.1.0` (or launch subcommands through
+`uvx --from openprosody==0.1.0 openprosody`). The built-in demo replays
+bundled audio and cached scores without making any provider calls.
 
 ```sh
 openprosody demo
@@ -22,16 +22,17 @@ openprosody dry-run study.yaml
 openprosody report runs/demo/manifest.json
 ```
 
-Choose a pattern below and preview the recipe. Check the planned calls,
-retry and retake limits, and the plan SHA256. Ask the operator to approve
-that exact plan before making paid calls. Then use the CLI's `run`
-subcommand with the same recipe, selection flags, and hash. Use
-`--offline` for local rendering or saved responses. A changed plan
-needs a new preview and approval.
+Choose a pattern from the guides below and preview the recipe first.
+Check the planned calls, retry and retake caps, and the plan SHA256, and
+get the operator's approval on that exact plan before making paid calls.
+Then run `openprosody run` with the same recipe, selection flags, and plan
+hash. For local rendering or cached responses, pass `--offline` on both
+`dry-run` and `run` so the preview hash matches. Any change to the plan
+requires a fresh preview and approval.
 
-Read the report with the study question in view. Keep speaker groups
-intact, inspect failed word matches, and use human reference values as
-context. Treat model scores as estimates.
+Interpret the report in light of the study question: keep speaker groups
+intact, inspect failed word matches, treat published human acoustic values
+as reference context, and treat model scores as estimates.
 
 | Task | Guide |
 | --- | --- |

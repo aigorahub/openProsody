@@ -52,7 +52,7 @@
       "title": "Sofia, positive (elevenlabs.io)",
       "attribution": "elevenlabs.io",
       "terms": "https://elevenlabs.io/terms-of-use",
-      "publication_scope": "Aigora research showcase under the applicable ElevenLabs subscription terms. Commercial reuse depends on the source subscription and voice terms.",
+      "publication_scope": "Aigora research example collection under the applicable ElevenLabs subscription terms. Commercial reuse depends on the source subscription and voice terms.",
       "decision_tags": {
         "audio_direct": {
           "audible_hesitation": {
@@ -444,7 +444,7 @@
       "title": "Sofia, reluctant (elevenlabs.io)",
       "attribution": "elevenlabs.io",
       "terms": "https://elevenlabs.io/terms-of-use",
-      "publication_scope": "Aigora research showcase under the applicable ElevenLabs subscription terms. Commercial reuse depends on the source subscription and voice terms.",
+      "publication_scope": "Aigora research example collection under the applicable ElevenLabs subscription terms. Commercial reuse depends on the source subscription and voice terms.",
       "decision_tags": {
         "audio_direct": {
           "audible_hesitation": {
@@ -836,7 +836,7 @@
       "title": "Zephyr, positive",
       "attribution": null,
       "terms": "https://ai.google.dev/gemini-api/terms#use-generated",
-      "publication_scope": "Aigora research showcase under the Gemini API terms for generated content.",
+      "publication_scope": "Aigora research example collection under the Gemini API terms for generated content.",
       "decision_tags": {
         "audio_direct": {
           "audible_hesitation": {
@@ -1228,7 +1228,7 @@
       "title": "Zephyr, reluctant",
       "attribution": null,
       "terms": "https://ai.google.dev/gemini-api/terms#use-generated",
-      "publication_scope": "Aigora research showcase under the Gemini API terms for generated content.",
+      "publication_scope": "Aigora research example collection under the Gemini API terms for generated content.",
       "decision_tags": {
         "audio_direct": {
           "audible_hesitation": {

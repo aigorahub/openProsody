@@ -9,24 +9,24 @@ set -- runs/demo/audio/*.wav
 openprosody analyze decisions "$1" --output tags.json --dry-run
 ```
 
-Live audio tagging uses `POST /v1beta/decisions` with
-`gemini-decision-2`. It sends a rubric as a batch for each input arm.
-The cache binds all questions to the exact request. Yes/no reports both
-probabilities, choice uses rubric labels, and ordered scores map
-zero-based provider positions to a scale that starts at one.
+Live audio tagging calls `POST /v1beta/decisions` with `gemini-decision-2`
+and sends the complete rubric as a batch for each input arm, binding all
+questions to the exact request cache key. Yes/no items report both
+probabilities, choice items use the rubric labels, and ordered score
+items map zero-based provider positions onto a one-based scale.
 
-Use audio-direct, plain transcript, heard marks, and all marks as
-separate arms. Score an aligned conversation by passing its
-`dialogue_manifest.json` with `--turns`. Include all overlapping speakers
-in the membership list. For calibration, put every constituent speaker
-in at most one of the fit and test sets. For each arm and question,
-compare held-out Brier score and log loss. Keep the original PMF next
-to the calibrated values.
+Run audio-direct, plain transcript, heard marks, and all marks as
+separate arms, and pass `dialogue_manifest.json` via `--turns` to score
+an aligned conversation with all overlapping speakers retained in the
+membership list. When calibrating probabilities, place every constituent
+speaker strictly in either the fit set or the test set, compare held-out
+Brier score and log loss for each arm and question, and retain the raw
+PMF alongside the calibrated values.
 
-For sensBayes, request `--soft-pmfs ratings.json --product Sample` in the
-decision run. Select one ordered item with `--question-id` when the rubric
-has multiple ordered questions. Every product row uses the same scale.
-The standalone file carries product, probabilities, weight, and optional
-subject ID. The audit names the question, input mass, and missing levels.
-Probabilities are normalized within `1e-12`. Compare a weighted fit with
-a human-only fit at `weight = 0`.
+To export ratings for `sensBayes`, pass
+`--soft-pmfs ratings.json --product Sample` (and `--question-id` if the
+rubric contains more than one ordered item) so every product row shares
+one scale. The standalone file carries the product, probabilities
+normalized within `1e-12`, weight, and optional subject ID, while the
+audit lists the question, source mass, and missing levels. Compare any
+weighted fit against a human-only baseline at `weight = 0`.
