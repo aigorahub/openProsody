@@ -1,7 +1,7 @@
-instruction: Listen to the speech. Estimate the probability that the speaker likes the sample or supports the stated topic. Give a short reason that cites audible cues.
+instruction: Judge only the tone of voice and ignore what the words mean. Estimate the probability that the voice sounds pleased and willing. Give a short reason that cites audible cues.
 criteria:
-  high: The speaker sounds willing, pleased, or supportive.
-  low: The speaker sounds reluctant, displeased, or opposed.
+  high: The tone is warm, bright or eager.
+  low: The tone is flat, hesitant, reluctant or sarcastic.
 response_schema:
   type: OBJECT
   properties:
