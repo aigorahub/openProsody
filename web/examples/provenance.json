@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_scores": "Fresh reference transcripts, audio scores, and four Gemini Decisions input views. The benchmark provided audio only.",
+  "generated_scores": "Reference transcripts from gemini-4-carbon, four Gemini Decisions input views, and audio scores from the openProsody 0.2.0 defaults. The benchmark provided audio only.",
   "prompt_sha256": {
-    "direct_audio": "83487eeecf186613311eec02094f8ef82a104b96599b8b553eb1ec04f739f6fd",
+    "direct_audio": "dbf9d6b7a2fdab683cf46a79f67262761f4c56e99e9e9ad48d5b5823b0fcd964",
     "prosody_transcript": "ad8213c908c2a114e899b84da4b3a75a46e3fd78fca3d85dde157156c036011f",
     "decision_rubric": "2e20cec8e179bb89dcff9911a22b49c2d88147fe6b064614ba327a7e3db434b8",
     "qualitative_evidence": "299cea07d983ed1d732f697053110c41ddc6fdece00f6a1e8076316959c25091"
@@ -23,7 +23,8 @@
       "mime": "audio/mpeg",
       "audio": "elevenlabs-positive.mp3",
       "sha256": "72d11df948fcb9600d1637cf01fa061a0b2351d2d99281c3ba894e76365204da",
-      "scorer_model": "gemini-4-carbon",
+      "transcript_model": "gemini-4-carbon",
+      "scorer_model": "gemini-4-helium",
       "prompts": [
         "direct_audio",
         "prosody_transcript",
@@ -37,8 +38,8 @@
       },
       "scores": {
         "direct_audio": {
-          "cues": "Enthusiastic and warm vocal tone, expressive pitch variation, emphatic stress on positive descriptors, and explicit statement of high satisfaction and immediate willingness to buy the chocolate.",
-          "p_high": 0.98
+          "cues": "Warm, smooth vocal quality with pleasant pitch variation, clear sincere emphasis, and relaxed, decisive pacing that becomes slightly brighter toward the end, with no audible flatness, hesitation, or sarcasm.",
+          "p_high": 0.88
         },
         "decision_plain": {
           "p_high": 0.904579046836232
@@ -415,7 +416,8 @@
       "mime": "audio/mpeg",
       "audio": "elevenlabs-reluctant.mp3",
       "sha256": "c4bfe828439d0aaa12607a5ac5b30315aa88068b29cec02d79df03f45d495259",
-      "scorer_model": "gemini-4-carbon",
+      "transcript_model": "gemini-4-carbon",
+      "scorer_model": "gemini-4-helium",
       "prompts": [
         "direct_audio",
         "prosody_transcript",
@@ -429,8 +431,8 @@
       },
       "scores": {
         "direct_audio": {
-          "cues": "Initial sighing and drawn-out hesitation ('pois... pois'), flat unenthusiastic intonation, and explicit criticism stating the drink is watery, leaves a weird aftertaste, and she probably wouldn't buy it again.",
-          "p_high": 0.08
+          "cues": "Drawn-out, hesitant opening with a soft sigh and pauses, followed by low vocal energy, a relatively flat pitch, a slow measured pace, and falling phrase endings that sound lukewarm and reluctant.",
+          "p_high": 0.12
         },
         "decision_plain": {
           "p_high": 0.042305443502808515
@@ -807,7 +809,8 @@
       "mime": "audio/wav",
       "audio": "gemini-positive.wav",
       "sha256": "da1826bd6ed93b25f0dc31f5616afec0a9d40bbf3fdf75cde02280e0bb80d40f",
-      "scorer_model": "gemini-4-carbon",
+      "transcript_model": "gemini-4-carbon",
+      "scorer_model": "gemini-4-helium",
       "prompts": [
         "direct_audio",
         "prosody_transcript",
@@ -821,8 +824,8 @@
       },
       "scores": {
         "direct_audio": {
-          "cues": "Upbeat, bright tone with lively intonation and positive phrasing indicating genuine willingness and satisfaction.",
-          "p_high": 0.95
+          "cues": "Warm, resonant vocal quality with a bright pitch contour, steady confident pacing, and upbeat emphasis on the words try and again.",
+          "p_high": 0.88
         },
         "decision_plain": {
           "p_high": 0.3420581443414512
@@ -1199,7 +1202,8 @@
       "mime": "audio/wav",
       "audio": "gemini-reluctant.wav",
       "sha256": "8ca3875a5440deb943bb3829410c875c4a243330df9b18d46d456e316b9bed23",
-      "scorer_model": "gemini-4-carbon",
+      "transcript_model": "gemini-4-carbon",
+      "scorer_model": "gemini-4-helium",
       "prompts": [
         "direct_audio",
         "prosody_transcript",
@@ -1213,8 +1217,8 @@
       },
       "scores": {
         "direct_audio": {
-          "cues": "Hesitant pacing, drawn-out words, and rising, questioning intonation on 'think' and 'try' convey strong doubt and reluctance.",
-          "p_high": 0.15
+          "cues": "Slow, tentative pacing with slight pauses and drawn-out words, a flat pitch contour, and low, muted vocal energy that lacks warmth or brightness.",
+          "p_high": 0.18
         },
         "decision_plain": {
           "p_high": 0.3420581443414512
