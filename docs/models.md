@@ -9,8 +9,8 @@ as WAV.
 ## Choose a model that fits the job
 
 Most scoring looks at one short answer at a time, and a small model does
-that well. We keep the larger ones for long recordings. The defaults below
-are newer than version 0.1.0, whose recipes use `gemini-4-carbon` and the
+that well. We keep the larger ones for long recordings. These defaults are
+new in version 0.2.0. Recipes in version 0.1.0 use `gemini-4-carbon` and the
 earlier question described under the table.
 
 | Job | Default | Why |

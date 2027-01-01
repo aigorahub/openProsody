@@ -1,8 +1,8 @@
 # openProsody
 
 openProsody is an MIT-licensed voice study harness with an agent skill, a
-Python CLI, a native R package, and a static browser lab. Version 0.1.0
-supports Python 3.12 through 3.14. You can install `openprosody==0.1.0`
+Python CLI, a native R package, and a static browser lab. Version 0.2.0
+supports Python 3.12 through 3.14. You can install `openprosody==0.2.0`
 outside the repository and run `openprosody demo` for an offline example
 that writes WAV files, a manifest, an evaluation, and an HTML report
 under `runs/demo`. The sample audio files have separate terms from the
@@ -55,7 +55,7 @@ remain estimates.
 
 ## Reference
 
-- Agent skill: https://github.com/aigorahub/openProsody/tree/v0.1.0/skills/openprosody
+- Agent skill: https://github.com/aigorahub/openProsody/tree/v0.2.0/skills/openprosody
 - Recipe and schema: https://aigorahub.github.io/openProsody/reference/
 - Python guide: https://aigorahub.github.io/openProsody/python/
 - R guide: https://aigorahub.github.io/openProsody/r/

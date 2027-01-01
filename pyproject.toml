@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openprosody"
-version = "0.1.0"
+version = "0.2.0"
 description = "In-silico voice studies and prosody benchmarking"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"

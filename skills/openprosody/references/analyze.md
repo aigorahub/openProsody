@@ -1,6 +1,6 @@
 # Analyze spoken words and acoustic cues
 
-Install `openprosody==0.1.0` in a separate environment. The packaged demo
+Install `openprosody==0.2.0` in a separate environment. The packaged demo
 gives you a recording and an offline report. Preview transcription on one
 of its WAVs without sending it to a provider.
 
