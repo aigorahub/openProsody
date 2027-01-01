@@ -210,7 +210,7 @@ function renderPair(target, clips, heading) {
       el("figcaption", {}, el(heading, { class: "clip-title" }, clip.title)),
       control,
       clip.sameWords ? null : el("p", { lang: clip.language }, clip.script_text),
-      el("p", { class: "audio-score" }, el("strong", {}, percent(clip.scores.direct_audio.p_high)), " probability that the speaker likes the sample"),
+      el("p", { class: "audio-score" }, el("strong", {}, percent(clip.scores.direct_audio.p_high)), " probability that the voice sounds pleased and willing"),
       el("p", { class: "note" }, `${clip.scorer_model} scored the audio and heard: ${clip.scores.direct_audio.cues}`));
   })));
 }
