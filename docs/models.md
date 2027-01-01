@@ -13,7 +13,7 @@ that well. Save the larger ones for long recordings.
 
 | Job | Default | Why |
 | --- | --- | --- |
-| Score or transcribe one answer | `gemini-4-helium` | It matched or beat larger models on our synthetic clips |
+| Score or transcribe one answer | `gemini-4-helium` | It did about as well as larger models, or better, on our synthetic clips |
 | Tag turns with your own questions | `gemini-decision-2` | It returns a probability for every option and barely changes between runs |
 | Write a marked transcript of an interview or focus group | `gemini-4-carbon` | Long audio with several speakers needs the larger model |
 
@@ -28,10 +28,13 @@ tests on generated voices, so check any scorer on your own recordings.
 
 Two limits showed up in the same tests. `gemini-decision-2` was close to
 guessing when asked whether a speaker was being sarcastic (AUC 0.61 on 50
-clips), where `gemini-4-helium` reached 0.98. Korean clips were hard for
-both `gemini-4-helium` and `gemini-4-carbon`, and there were only 13 of them.
+clips), where `gemini-4-helium` reached 0.98. We also have little evidence
+outside English. Korean had only 13 clips, and `gemini-4-helium` scored
+lower there (0.82) than in Japanese or Mandarin.
 
 To use another model, change `model` under `scorers` in your recipe.
+Scores from different models or questions aren't comparable, and replaying
+a saved run offline needs the same version of openProsody that made it.
 
 ## Use your own recordings and servers
 
