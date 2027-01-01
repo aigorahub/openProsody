@@ -1,6 +1,6 @@
 # Tag voices with a decision rubric
 
-Install `openprosody==0.1.0`. Use the packaged demo to inspect the cached
+Install `openprosody==0.2.0`. Use the packaged demo to inspect the cached
 score outputs and preview a new tag plan.
 
 ```sh

@@ -11,8 +11,8 @@ voice; to test recording effects, render every condition from the same dry
 take.
 
 In a clean Python 3.12 through 3.14 environment anywhere on disk, install
-`pip install openprosody==0.1.0` (or launch subcommands through
-`uvx --from openprosody==0.1.0 openprosody`). The built-in demo replays
+`pip install openprosody==0.2.0` (or launch subcommands through
+`uvx --from openprosody==0.2.0 openprosody`). The built-in demo replays
 bundled audio and cached scores without making any provider calls.
 
 ```sh

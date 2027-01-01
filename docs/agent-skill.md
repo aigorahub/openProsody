@@ -1,6 +1,6 @@
 # Agent skill guide
 
-The [skill entry point](https://github.com/aigorahub/openProsody/tree/v0.1.0/skills/openprosody)
+The [skill entry point](https://github.com/aigorahub/openProsody/tree/v0.2.0/skills/openprosody)
 routes a study to five task guides and walks an AI coding assistant
 through the installed CLI. You do not need a local clone of the
 repository to run the demo, preview a recipe, process local files, or

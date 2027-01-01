@@ -13,7 +13,7 @@ and install the pinned release. The built-in demo needs no API key and
 writes a report with two sample clips under `runs/demo/`.
 
 ```sh
-pip install openprosody==0.1.0
+pip install openprosody==0.2.0
 openprosody demo
 ```
 

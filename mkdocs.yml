@@ -24,7 +24,7 @@ nav:
   - Transcription and decision tags: tagging.md
   - Python prosody analysis: python.md
   - R prosody analysis: r.md
-  - Open and local models: models.md
+  - Choose and configure models: models.md
   - Methodological guardrails: methodology.md
   - Privacy and GDPR: privacy.md
   - API and schema reference: reference.md

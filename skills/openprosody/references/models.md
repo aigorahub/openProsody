@@ -1,6 +1,6 @@
 # Select a model or register a local adapter
 
-Use Python 3.12 to 3.14 and `openprosody==0.1.0`. Check the built-in voices
+Use Python 3.12 to 3.14 and `openprosody==0.2.0`. Check the built-in voices
 and the number of planned calls before approving a provider run.
 
 ```sh

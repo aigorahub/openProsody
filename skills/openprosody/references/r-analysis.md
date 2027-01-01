@@ -4,11 +4,11 @@ The R package is native MIT code in the release repository. Install the
 tag after release.
 
 ```r
-remotes::install_github("aigorahub/openProsody", subdir = "r", ref = "v0.1.0")
+remotes::install_github("aigorahub/openProsody", subdir = "r", ref = "v0.2.0")
 ```
 
 To create the example data, install the pinned Python CLI
-`openprosody==0.1.0` and replay the packaged demo.
+`openprosody==0.2.0` and replay the packaged demo.
 
 ```sh
 openprosody demo

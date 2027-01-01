@@ -43,7 +43,7 @@ on bundled synthetic audio and cached scores without an API key, writing a
 local HTML report and manifest under `runs/demo/`.
 
 ```sh
-pip install openprosody==0.1.0
+pip install openprosody==0.2.0
 openprosody demo
 ```
 
@@ -63,7 +63,7 @@ turns, and Praat TextGrid files, and computes speaker-grouped statistics
 without requiring Python for statistical analysis.
 
 ```r
-remotes::install_github("aigorahub/openProsody", subdir = "r", ref = "v0.1.0")
+remotes::install_github("aigorahub/openProsody", subdir = "r", ref = "v0.2.0")
 library(openprosody)
 
 clips <- read_openprosody_clips("runs/demo")

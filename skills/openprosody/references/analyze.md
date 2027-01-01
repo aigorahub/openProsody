@@ -1,15 +1,18 @@
 # Analyze spoken words and acoustic cues
 
-Install `openprosody==0.1.0` in a separate environment. The packaged demo
+Install `openprosody==0.2.0` in a separate environment. The packaged demo
 gives you a recording and an offline report. Preview transcription on one
 of its WAVs without sending it to a provider.
 
 ```sh
 openprosody demo
 set -- runs/demo/audio/*.wav
-openprosody analyze transcript "$1" --output transcript.json --dry-run
+openprosody analyze transcript "$1" --model gemini-4-helium --output transcript.json --dry-run
 openprosody eval runs/demo/manifest.json --ungrouped
 ```
+
+The command uses `gemini-4-carbon` unless you pass `--model`. That suits an
+interview or a focus group, and a smaller model is enough for one short clip.
 
 The token parser renders the same transcript in three views.
 

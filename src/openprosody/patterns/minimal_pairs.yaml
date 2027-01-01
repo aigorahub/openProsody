@@ -61,15 +61,15 @@ deliveries:
 scorers:
 - type: direct_audio
   provider: gemini
-  model: gemini-4-carbon
+  model: gemini-4-helium
   prompt: builtin:direct_audio
 - type: annotated_verbatim
   provider: gemini
-  model: gemini-4-carbon
+  model: gemini-4-helium
   prompt: builtin:prosody_transcript
 - type: decision
   provider: gemini
-  model: gemini-4-carbon
+  model: gemini-4-helium
   prompt: builtin:decision_rubric
 seed: 17
 output:

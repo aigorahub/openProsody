@@ -3,7 +3,7 @@
 Install the native MIT-licensed R package from the release tag.
 
 ```r
-remotes::install_github("aigorahub/openProsody", subdir = "r", ref = "v0.1.0")
+remotes::install_github("aigorahub/openProsody", subdir = "r", ref = "v0.2.0")
 library(openprosody)
 
 clips <- read_openprosody_clips("runs/demo")

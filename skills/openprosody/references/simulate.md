@@ -24,7 +24,7 @@ openprosody dry-run scene.yaml --offline
 ```
 
 To render a local benchmark end to end, start in an empty folder with
-`openprosody==0.1.0` installed. This example takes one public sample from
+`openprosody==0.2.0` installed. This example takes one public sample from
 the packaged demo and renders studio and phone versions from the same dry
 clip. It checks the plan even though every step is local.
 
